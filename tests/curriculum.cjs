@@ -1,8 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const html=require(__dirname+'/lib/app-source.cjs')(),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const curriculum=fs.readFileSync('course-curriculum.js','utf8');
-const prefix=curriculum+'\n'+script.slice(0,script.indexOf('function validStored'));
+const prefix=fs.readFileSync('modules/sync/merge.js','utf8')+'\n'+curriculum+'\n'+script.slice(0,script.indexOf('function validStored'));
 const ctx=vm.createContext({assert,console,shuffle:a=>a});
+vm.runInContext(fs.readFileSync('modules/test-library/ui.js','utf8'),ctx);
 vm.runInContext(prefix,ctx);
 const testStart=script.indexOf('const DIPH_UI = '),testEnd=script.indexOf('\nlet toetsId',testStart);
 vm.runInContext(script.slice(testStart,testEnd)+'\n'+script.slice(script.indexOf('const BUILD_BANK='),script.indexOf('const SENT=')),ctx);
@@ -23,7 +24,11 @@ vm.runInContext(`
  for(const key of Object.keys(DATA))assert(allTabs.includes(key),'Orphaned lesson '+key);
  const owner=t=>CATEGORIES.find(c=>c.tabs.includes(t));
  for(const t of ['routine','separable','niet','bezit','modal','toekomst','afspraak','telefoon'])assert.equal(owner(t).lvl,'a11');
- for(const t of ['holiday','journey','returns','secondhand','messages','appointments','notices','directions','comparison','perfectum'])assert.equal(owner(t).lvl,'a12');
+ for(const t of ['holiday','journey','returns','secondhand','messages','appointments','notices','directions','comparison','perfectum','chores','weekplan','werkplek','solliciteren','apotheek','huisarts','orientatie','diensten','schoolwoorden','oudercontact','clubs','weekend','gevoelens','buren','tijdwoorden','plannen','woning','huisbaas','openbaar','omdat','scheidbaar'])assert.equal(owner(t).lvl,'a12');
+ assert.equal(CATEGORIES.filter(c=>c.lvl==='a12').length,16,'A1.2 has sixteen chapters');
+ for(const t of ['chores','apotheek','orientatie','scheidbaar'])assert(DATA[t].items.every(x=>x.ex_nl&&x.ex_uk),'Every A1.2 word card has an example: '+t);
+ assert(UI.uk.subs.omdat.includes('omdat')&&UI.en.subs.scheidbaar.includes('opgestaan'),'Grammar rule shown above the exercise');
+ for(const t of ['course_reading_texts_v2','course_a12_review_v1'])assert.equal(TOETS.find(x=>x.id===t)?.lvl,'a12');
  assert.equal(owner('diphthongs').id,'grammar');
  const ids=new Set();let added=0;
  for(const d of Object.values(DATA))for(const card of d.items){
@@ -31,7 +36,7 @@ vm.runInContext(`
   if(card.id.startsWith('course_'))added++;
   for(const lang of ['nl','uk','en','fr','ar'])assert(card[lang]?.trim(),'Missing translation '+card.id+' '+lang);
  }
- assert.equal(ids.size-added,762,'Existing card IDs must be retained');
+ assert.equal(ids.size-added,792,'Existing card IDs must be retained');
  const testIds=new Set();
  for(const t of TOETS){
   assert(!testIds.has(t.id));testIds.add(t.id);
@@ -46,13 +51,16 @@ vm.runInContext(`
    }
   }
  }
- for(const [id] of [...LerenCurriculum.chapters,...LerenCurriculum.advanced])assert(testIds.has('course_'+id+'_v1'));
+ for(const [id] of [...LerenCurriculum.chapters,...LerenCurriculum.advanced])assert(testIds.has(LerenCurriculum.testId(id)));
  assert.equal(TOETS.find(t=>t.kind==='leveltest').questions.length,12);
  assert.equal(TOETS.find(t=>t.id==='t5').lvl,'a11');
  assert.equal(TOETS.find(t=>t.id==='t10_course_v2').lvl,'a11');
  const ds=[],ss=[];LerenCurriculum.games(ds,ss);
- assert.equal(ds.length,4);assert.equal(ss.length,6);assert(ds.every(d=>d.lvl==='a12'&&d.lines.length>=6));
- console.log('PASS: 12 chapters, '+added+' new cards, all legacy IDs retained, '+TOETS.length+' tests, four A1.2 dialogues, six A1.2 speaking prompts, unique lesson ownership and sentence coverage');
+ const a2d=ds.filter(d=>d.lvl==='a21'),a2s=ss.filter(s=>s.lvl==='a21'),a12d=ds.filter(d=>d.lvl==='a12'),a12s=ss.filter(s=>s.lvl==='a12');
+ assert.equal(a12d.length,15);assert.equal(a12s.length,33);assert.equal(new Set(ds.map(d=>d.id)).size,ds.length);assert(a12d.every(d=>d.lines.length>=6));
+ assert.equal(a2d.length,17);assert.equal(a2s.length,32);assert(a2d.every(d=>d.lines.length>=6));
+ assert.equal(LerenCurriculum.a2.chapters.length,9,"A2 has nine chapters");assert(LerenCurriculum.a2.chapters.every(([id,t,tabs])=>tabs.length>=3&&CATEGORIES.find(c=>c.id===id).lvl==='a21'));
+ console.log('PASS: 12 chapters, '+added+' new cards, all legacy IDs retained, '+TOETS.length+' tests, sixteen A1.2 chapters, fifteen A1.2 dialogues, 33 A1.2 speaking prompts, unique lesson ownership and sentence coverage');
 `,ctx);
 // Execute actual startup migration with old saved locations and earned progress.
 const start=script.indexOf('function validStored'),end=script.indexOf('const el=(t,c,x)');

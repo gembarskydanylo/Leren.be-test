@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Leren.be — Nederlands A1.1",
-  "short_name": "Leren.be",
-  "description": "Вивчення нідерландської мови A1.1: картки, тести, аудіювання, складання речень і міні-іспити Toets A1.",
+  "name": "lerenbe.com — Nederlands A1.1 & A1.2",
+  "short_name": "lerenbe.com",
+  "description": "Вивчення нідерландської мови українською, курси A1.1 і A1.2: уроки крок за кроком, картки, аудіювання, складання речень, ігри, тести й фінальні іспити.",
   "lang": "uk",
   "dir": "ltr",
   "start_url": "./",

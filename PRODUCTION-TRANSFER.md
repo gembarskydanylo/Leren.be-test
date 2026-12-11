@@ -1,138 +1,70 @@
-> UPDATE 2026-10-26 13:58 Europe/Brussels: The user explicitly approved TEST-007. It is now live on lerenbe.com as production v102, commit d3a7575. Required TEST-002/006 dependencies were adapted; TEST-003/004/005 and the beta cloud envelope were NOT transferred. Older pending-status notes below describe the prior evaluation stage.
+# Production transfer · TEST-007 · v102
 
-# Перенесення з тесту в основний проєкт
+Approved explicitly by the user on 26 October 2026. Source: Leren.be-test 7f47b45a7a101a4a961cd54741a53a52d8105a0d (TEST-007 v95), including subsequent provenance notes from 21a5843. Production baseline: 74ad2c4.
 
-Статус: користувач просить спочатку оцінити тест. Жоден експеримент цього журналу автоматично не переносити на lerenbe.com.
+Transferred: illustrated Ukrainian student cat, welcome/resume, route/exercise hints, teacher labels, supportive retry, thirteen distinct gifts and celebration cards, reduced-motion support, offline assets, four-language release notes.
 
-## TEST-020 · Shared LIFE entry and resilient home images (awaiting review)
-- Depends on TEST-016 Home V2 and TEST-014 LIFE visual renderer. No storage migration or story/scene ID changes.
-- Files: home-v2 UI/CSS, app/learn-life-story.html, worker update marker, browser regression tests. Approved-image failures retain layout and alt; the app entry reuses `life/` rather than the stale snapshot renderer.
-- Test-only `base href="../life/"` must be adapted when porting to production paths. Review offline caching of shared LIFE files; bump production release/cache consistently instead of copying the isolated app snapshot. No deployment in this task.
-- Before transfer: approve art (PR #5 uses A-derived mobile), combine reviewed patches, run installed-worker and slow-network checks, then a physical Android check; preserve existing user progress and a rollback release. See `docs/reviews/HOME-VISUAL-SYNC.md`.
+Required dependencies: the course route engine/UI from TEST-002 and achievements core/UI from TEST-006. The production route is generated from the current production DATA/curriculum (204 lessons, 885 cards), preserving existing IDs and exam additions. The route's beta personal coach and post-lesson dialogue integrations are omitted; TEST-003/004/005 are not transferred. AI exam/chat/voices remain production's current versions.
 
+Production keeps its own Firestore three-way merge and currentDocument.updateTime CAS, account deletion, push, exam module and diphthongs. No beta cloud envelope or beta results are imported. New production keys: leren_path_v1, leren_path_rewards_v1, leren_achievements_v1; existing sync policy includes these. A route merge combines results but retains the current device's resumable lesson rather than merging incompatible answer arrays. No Firebase rule, API key or Worker changes.
 
-## Порядок майбутнього перенесення
-1. Звірити поточні main обох репозиторіїв і підтвердити, які TEST-ID користувач схвалив.
-2. Переносити окремі модулі та інтеграційні зміни; не замінювати основний index.html тестовим цілком. В основному вже інші дифтонги, вибір тем і опис оновлень.
-3. Для TEST-002: modules/learning-path/{core.js,ui.js,style.css}; інтеграція path-view, стартового екрана, dock, вільної практики, Progress, голосу, recordPathResult у index.html. Зберегти старі ID й дані, перевірити міграцію leren_path_v1 / leren_path_rewards_v1.
-4. Для TEST-003: додати modules/lesson-conversation/{content.js,core.js,ui.js} перед learning-path/ui.js; перенести інтеграцію діалогу з learning-path/ui.js та стилі. У index.html перенести міст person/canListen/listen/stopListening/ai, скасування мікрофона при виході й виключення leren_path_talk_v1 з SYNC_SKIP. Зберегти ключ локальних відповідей; оновити точні URL ресурсів у sw.js та HTML. Додати tests/lesson-conversation.cjs. TEST-003 залежить від TEST-002. Не переносити спільний AI Worker або налаштування хостингу без окремої потреби.
-5. Залишити основний модуль дифтонгів, озвучення, повідомлення й акаунти; узгодити номер кешу та точні версії нових ресурсів у sw.js і HTML.
-6. Запустити тести обох версій та перевірити початківця, наявний прогрес, 4 мови/RTL, телефонний екран, вільну практику, перезавантаження й повторні бали.
-7. Після явного запиту користувача опублікувати основний проєкт, перевірити live-файли й сценарії; записати дату, коміт і результат у журнал.
+Points: existing production scoring retained; route earns +5 per correct answer above a previous best. Reinforcement/giving gifts earns no additional XP. Existing score unlocks corresponding gifts on first load without a barrage of celebration dialogs. Backup v2 includes route, route XP ledger and gifts; old score/store backups remain accepted. Achievements collection is persistent; giving a gift is a visual reaction, not an equipment/room system.
 
-Реєстр змін і фактичних тестів: TESTING-JOURNAL.md. Початковий огляд маршруту: GUIDED-LEARNING-PREVIEW.md.
+Offline cache: v102, all 61 assets preloaded, including the ~2 MB original transparent cat atlas. Original generation prompts/provenance: img/mascot/ASSETS.md. The illustration atlas/CSS are not a 3D engine.
 
-## TEST-004 · Пам’ять і план (очікує оцінки)
-- Залежить від TEST-002 і TEST-003. Додати modules/personal-coach/core.js та ui.js до learning-path/ui.js; перед стартом маршруту ініціалізувати спільний LerenPersonalCoach.shared.
-- Перенести персональний блок hero, стилі pc-*, aiProfile з темою/рівнем маршруту та метою, aiMemory/aiRemember з revision-ticket, новий aiMemoryBox. Зберегти згоду AI, профіль і методи існуючого Worker; Worker та його хостинг не змінювати.
-- Зберегти leren_ai_memory; новий leren_coach_v1 містить мету, хвилини, перемикач і ревізію пам’яті. Обидва ключі виключити з syncSnapshot/syncApply. Уточнити тексти акаунта й privacy.html. Раніше створені хмарні копії окремо не видалялися й потребують перевірки при міграції.
-- Не переносити тестові номера кешу буквально: узгодити поточну production-версію, точні URL і повний список ресурсів. Перенести tests/personal-coach.cjs, узгодити version-asserts інших тестів. Перевірити відключене/переповнене сховище, забуття під час запиту, незавершений урок, A1.1/A1.2 та поточний профіль AI.
+Checks and deployment receipt: TESTING-JOURNAL.md. Rollback: restore the previous production source with a NEW higher cache/release version; do not erase user progress keys or roll cache versions backwards.
 
-## TEST-005 · Допомога в AI-чаті (очікує оцінки)
-- Додати modules/ai-coach/{core.js,ui.js} перед основним inline-скриптом та їх точні URL в офлайн-кеш; перенести стилі ac-* і оновити версію CSS/кешу відповідно до production.
-- Перенести поля target/lang/draft у aiStart, guarded aiRender, кнопки практики й допомоги, aiCurrent/aiHelp/aiSend. Зберегти наявні згоду, пам’ять TEST-004, профіль, AI endpoint та Worker. Підказка використовує наявний mode:ask без нового серверного контракту.
-- Перевірити retry з незавершеним повідомленням, відсутність дублювання/зайвих балів, вихід з екрана під час запиту, тайм-аут, голос → редагування → надсилання, збереження чернетки під час перекладу/підказки. tests/ai-coach.cjs додати до загального циклу тестів.
-- Перед перенесенням обов’язкова перевірка живої генерації у звичайному браузері: з поточного середовища технічні POST відхилено Cloudflare 403/1010. Не видавати імітовані QA-відповіді за результати живої моделі.
+## UI follow-up - v104
+User-requested compact mobile layout published 26 October 2026 (4ee9505 / 124d23c): single-row navigation, More menu, expandable placement explanation, progress meter, two-column answers and reduced spacing. Main site verified at 390px; local 320px Ukrainian/Arabic layouts fit above the dock. No learning-data migration or score changes. See TESTING-JOURNAL.md for deployment/check details.
 
-## TEST-006 · Нагороди та збереження прогресу · v93
-- **Статус:** оцінка користувача в beta; перенесення в основний застосунок не схвалене.
-- Залежить від TEST-002 (маршрут/рекорди) та існуючих Firebase Auth/Firestore. Переносити modules/rewards, host rewardFacts/rewardCheck/renderRewards, негайне збереження XP, денні ігрові рекорди, export/import v2, кнопку новин, CSS/офлайн-ресурси. Існуючі бали та ID не змінювати.
-- Нові ключі: leren_achievements_v1, leren_reward_games_v1; локальні виключення з синхронізації: leren_progress_owner_v1, leren_profiles_v1, leren_sync_backup, leren_beta_progress_v1. Приватна AI-пам’ять та розмови залишаються поза хмарною копією/експортом, але профілі на одному пристрої розділені.
-- **Не копіювати beta-адаптер Firebase буквально в production.** Тест використовує leren_beta_progress_v1 всередині поточного users/{uid}.blob і зберігає решту blob незмінною. Основний застосунок має власний актуальний syncMerge/CAS; інтегрувати нові нагороди з ним, зберігши приватні винятки, без перенесення beta-балів автоматично. Beta приховує видалення основного акаунта; production має зберегти свій перевірений процес видалення.
-- Перед публікацією в production: перевірити реальний вхід на beta-домені й синхронізацію двох пристроїв, чергування двох акаунтів на одному телефоні, відмову мережі/сховища, старі v1 резервні копії та остаточні правила балів. Рахунок зливається максимумом: незалежні офлайн-прирости не сумуються як серверні події. Для точного багатопристроєвого XP потрібен окремий журнал подій; для рейтингів/матеріальних призів поточна клієнтська модель непридатна.
-- Старі відсутні дані або досягнення після видалення локального сховища без входу відновити неможливо. Нові нагороди для старих результатів мають дату додавання до колекції.
-- Реально виконані перевірки та обмеження — TESTING-JOURNAL.md / TEST-006. Нових ключів API чи витрат сервісів немає; правила Firebase та production цього експерименту не змінено.
+## UI-107 - Focused learning home
+Explicitly approved for production by the user on 26 October 2026. Latest production v106 retained as the base; beta untouched. New focused-home module plus route UI, shared speech button integration and responsive navigation. Existing IDs/keys/account and cloud contracts unchanged; no data migration. JS/CSS are in the v107 offline cache. Decisions, checks, limitations and rollout receipt: UX-REVIEW-2026-10-26.md and TESTING-JOURNAL.md.
+Final polish release is v108 (7d29f79), including whole-illustration fitting. UI/route JavaScript URLs remain v107; focused CSS/cache/release are v108. No additional migration. Deployment receipt in TESTING-JOURNAL.md.
 
-## TEST-007 · Кіт-учень та новий вхід · v95
-- **Статус:** тестова пропозиція для оцінки користувача. Залежить від маршруту TEST-002 і колекції TEST-006; успадковує їхні обмеження.
-- Переносити modules/companion, PNG і ASSETS.md, modules/rewards/gifts.js, зміни reward UI/PNG, ілюстрований старт маршруту/підтримку/практику після помилки, інтеграцію headerRoute/lessonGuide/renderTopicBar/renderShellText та нові підписи вибору вчителя. Зберегти наявні ID курсів, карток, вчителів та нагород. Нових ключів зберігання немає.
-- Порядок залежностей: rewards/core → companion/ui → rewards/gifts → rewards/ui; learning-path UI після companion. CSS companion після основного CSS та стилів маршруту. В офлайн-кеш додати PNG, companion UI/CSS і gifts.js; узгодити фактичні версії всіх змінених URL.
-- Не замінювати production index.html цілком. Зберегти актуальні дифтонги/озвучення/повідомлення/правила синхронізації основного застосунку; не повертати beta-адаптер даних або старі версії production-функцій. Для теми дифтонгів новий mode-help приховано, сам модуль не змінюється.
-- Кіт — учень і друг; Peter/Dafna — вчителі. Це ілюстрований атлас із CSS-реакціями, не 3D-рушій. Подарунки відкриваються за збереженими досягненнями; натискання «Подарувати» лише запускає реакцію, не нараховує балів. Примірки предметів/кімнати кота немає.
-- Перед production: оцінка нового входу користувачем; перевірка фізичних Android/iPhone, великого рахунку, темної теми, клавіатури/Escape, reduced-motion, офлайн-першого запуску; виконати перенесення після перевірок TEST-006 для реальних акаунтів. Розмір PNG ~2 МБ — врахувати первинне завантаження й кеш.
-- Промпти, джерело й збережений файл — img/mascot/ASSETS.md; повний журнал — TESTING-JOURNAL.md / TEST-007.
+## UI-109 — Illustrated Tests library
+Production-only follow-up requested 26 October 2026. Main Tests entry now groups A1.1 topics 1–6 / 7–12 (A1.2: 1–4 / 5–8), with three generated cat scenes, a progress summary and optional combined tests. Existing tests, IDs, saved bests, pronunciation and gated A1.2 access retained. Four new stable block IDs use existing personal-best scoring and sync; no account/data migration. Source: modules/test-library; assets/prompts: img/tests/ASSETS.md; validation and rollout receipt: TESTING-JOURNAL.md. Beta untouched.
+UI-109 shipped as ed3e4f7; Pages deployment40380479285 succeeded. All seven changed live code/image files match the validated source; release/cache109. Final live evidence and checks are recorded in TESTING-JOURNAL.md.
 
-- Уточнення v95: перший екран після входу — привітання кота, навіть якщо збережено урок/розмову/перевірку старту. Головна кнопка відновлює саме відповідну сесію; мовні налаштування й результати не скидаються. companion/ui.js і learning-path/ui.js мають окремі оновлені URL v95.
+## UI-110 — Home polish
+User-requested production visual follow-up to109: remove accidental focus rectangles from programmatically focused headings, brighten/shadow the home CTA, quiet upcoming topics, double topic meter thickness and reduce cat caption emphasis. CSS-only behaviour change, no migrations. Previous look is preserved in baseline432ad75; rollback must publish a new higher cache version. Validation/receipt in TESTING-JOURNAL.md.
+UI-110 published as ae43a72; Pages run40387074746 succeeded. All three changed live source files match the validated release. Prior look remains in432ad75 (v109); restore only this visual patch with a higher cache version if requested.
 
-## TEST-008 · Спрощений перший екран і карта курсу · v96
-- **Статус:** тестова пропозиція для оцінки користувача. Залежить від TEST-007 (вже в production v102).
-- Переносити: companion welcome v2 (ui.js + CSS TEST-008), learning-path ui.js (EXTRA-тексти 4 мовами, toolbar, today, карта-картки, About, study card, speakBtn) і CSS, compact-режим personal-coach разом із самим модулем TEST-004 (в production його ще немає) — інакше прибрати виклик LerenPersonalCoach.render з hero() під час перенесення.
-- index.html: у bridge маршруту додати today/gifts/isDark/toggleTheme (dailyState, dailyGoal, streakState, rewards.state.earned, #themeToggle); CSS лівої панелі ≥1180px перед першим </style>. Узгодити версії URL та CACHE_NAME з поточною production-нумерацією (там уже v102+).
-- Не замінювати production index.html цілком; зберегти екзаменаційний модуль, голоси, push, Firestore.
-- Перед production: оцінка користувачем; фізичні Android/iPhone; перевірка автовідтворення на iOS Safari; клавіатурна навігація по карті.
+## UI-111 — Game-card art
+Production follow-up requested26 October2026. Replace Games hub emoji icons with12 distinct orange-student-cat scenes consistent with the Tests artwork. Source styles: modules/game-gallery/style.css; project images and exact prompts: img/games/ASSETS.md and generation-v111.json. Two/three-column responsive gallery; existing game callbacks, records, XP, voices and account data preserved. Cache/release111,85 offline assets. Baseline7b13407 includes the independent Telegram bot commit, preserved unchanged. Validation/publication receipt: TESTING-JOURNAL.md.
+UI-111 published as43f84da; successful Pages run40413762071. All15 live HTML/worker/style/image files match the validated source; all12 game images loaded on the live mobile page. Records, game logic and selected teacher labels retained. Final receipt/screenshots: TESTING-JOURNAL.md.
 
-- Порівняння 2026-10-26 20:30 Europe/Brussels: production тим часом отримав власний focused-home (v108) і бібліотеку тестів (v109) за тими ж оглядами. Головна, ілюстровані картки тем, вкладки A1.1/A1.2, сторінка теми з ✓ і горизонтальна навігація на desktop у production вже кращі або рівноцінні — TEST-008 цілком НЕ переносити. Кандидати з TEST-008 точково: кругла 🔊 біля слова з пульсом і одноразовим автоозвученням; підписаний прогрес «X з Y уроків пройдено» замість тонкої смуги без підпису; за бажанням — «Сьогодні» (мета дня + серія) і радісна поза кота для учня з прогресом.
+## UI-114 — Word builder art and nouns
+27 October2026, based on production7edbbc4. New cat-with-letter-tiles cover and54 total illustrated nouns (12 additions); original42 keys and leren_wb_v1 stats retained. Matching native SVG additions inside the game; pen/pencil distinction fixed. Existing Peter/Dafna audio covers all12 new nouns. v113 compact Next behaviour and newer lesson/AI work preserved. Release/cache114; word-builder JS114, CSS113. Assets/prompts: img/games/wb-v114.json and ASSETS.md. Checks/receipt: TESTING-JOURNAL.md.
+UI-114 published as5d91907, successful Pages run40465124797. All5 changed live source/image files match the validated release. Live new cover and game launch checked without answering or changing the sample production score. Receipt: TESTING-JOURNAL.md.
 
-## Перенесення 2026-10-27 · production release 112 (коміт d01f0cd)
-- **Схвалено користувачем:** «Так, давай по порядку. Спочатку 1-2, потім 4 і 5 … ти це все впроваджуєш в основний».
-- **1. 🔊 біля слова (з TEST-008):** у «Вивчи» кругла кнопка поруч зі словом + одноразове автоозвучення (з урахуванням налаштування «Авто»). Пульс під час звучання в production уже був (`is-speaking`) — використано його.
-- **2. Підписаний прогрес (з TEST-008):** на головній для учня з прогресом «X з Y уроків пройдено» + повна смуга.
-- **4. TEST-003 · Розмова після уроку:** modules/lesson-conversation без змін; входи — після уроку, на сторінці теми, картка «Продовжити розмову» на головній. `leren_path_talk_v1` поза синхронізацією.
-- **5. TEST-005 · Допомога в AI-чаті:** modules/ai-coach; «Не знаю, що відповісти», «Закріпити виправлення», тайм-аут 30 с, повтор без дубля, редагування, збереження чернетки. Злито з production-логікою пробного іспиту (крок, правило повтору, збереження). Голос → поле для редагування в production вже був. tools/ai-worker.js не змінено.
-- **Додатково (запит користувача):** нова гра «Склади слово» — тільки в production, у тесті її немає.
-- **Не перенесено з TEST-008:** головна/карта, бічна панель, «Сьогодні», план (TEST-004), пам'ять AI (TEST-004), beta-хмара, бали beta-daily.
-- Перевірки й обмеження — production TESTING-JOURNAL.md, розділ UI-112. Pages deployment успішний: https://github.com/gembarskydanylo/Leren.be/actions/runs/40420328685 . Побайтова звірка live не виконана: проксі середовища блокує lerenbe.com.
+## UI-171 — TEST-019 first run → first lesson (transferred)
+Transferred from Leren.be-test TEST-019 on the user's approval. No migration: only the new key leren_start_known_v1. Not transferred with it: modules/home-v2 (TEST-016) — production keeps its own banner and course switch, which now carry the plain-words level names and the CEFR sentence. Rollback: revert the merge and release 227 (cache version) so phones pick it up.
 
-## TEST-009 · Desktop layout (waiting for evaluation)
-- Lives in `desktop/` as production snapshot 11ff8b5 + changes. To transfer: copy modules/desktop-home/*, the focused-home topic/hero changes and the learning-path chapterId line; add the two asset tags, the mount block in start() and the two LerenDesktop.refresh() calls; keep production cache naming (leren-be-vN) — the preview's own cache name/cleanup must NOT be copied.
-- Re-check against the production version at transfer time: production keeps changing (other sessions).
+## Book 2 words — A1.2 «🏠 Wonen en diensten» · release candidate 296 · not transferred yet
+Owner's answers of 7 December 2026: work in Leren.be (branch `claude/book-words-winkels`, Draft PR, no merge, nothing on lerenbe.com); of the 9 sensitive words only «het wapen»; structure A1.2 «🏠 Wonen en diensten» with blocks Wonen, Afval, Gezondheid, Diensten, at most 24 cards per theme. Leren.be-test is no longer updated.
 
-## TEST-010 · Top app navigation + bottom lesson modes (waiting for evaluation)
-- Test-only CSS and cache-version change in `desktop/modules/desktop-home/style.css`, `desktop/index.html`, and `desktop/sw.js` (stylesheet precache/version included): at desktop widths, app sections stay in the top tab bar and the five lesson modes are shown in a bottom dock. Phone/tablet behavior stays as in TEST-009.
-- No logic, data, storage, or production integration changed. Evaluate at `https://gembarskydanylo.github.io/Leren.be-test/desktop/` before considering transfer.
+What moves: `modules/book-words/data.js` (new, loaded with `defer`), `course-curriculum.js` (`extend()` for a chapter that arrives later, topic picture override), `app.js` (`bookWordsApply()` at the start of `start()`, a shared card counted once in `allItems`/`allVocab`, the BE/NL note under the meaning), `modules/design-system/learning.css` (`.word-note`), `modules/focused-home/ui.js` (chapter picture from `topicInfo().image`, `data-chapter` on the topic tile), `modules/test-library/ui.js` (A1.2 block «17–20»), `dict/src/20-boekje-2.tsv` + rebuilt `dict/nl.json` (+264 entries), `index.html`, `sw.js` (+1 offline file), `tests/book-words-browser.cjs`, version pins and test expectations (A1.2: 17 chapters, 5 test blocks); `tests/v3/tools/test-043/content-audit.cjs` accepts a card shared by two lessons when it is the same object.
 
-## TEST-011 · Незалежне керування стрілками годинника (очікує оцінки користувача)
-- Зміна стосується `desktop/` preview: коротка годинникова стрілка перетягується окремо від довгої хвилинної. Під час перенесення врахувати `modules/clock/{clock.js,widget.js,widget.html}`, адресу iframe у `index.html` і URL/cache у `sw.js`.
-- Схему прогресу, картки курсу та сховище не змінено. Production не змінювався; переносити лише після окремого схвалення користувача та перевірки на актуальній production-версії. Фізичний телефон ще не тестувався.
+Progress: existing card IDs are untouched; 67 existing cards are referenced by ID (same object, same progress). New cards use fixed `bw_` IDs. The chapter test has its own ID (`course_wonendiensten_v2`). No storage migration.
 
-## TEST-012 · Самостійне навчання з головного банера (очікує оцінки користувача)
-- У desktop-preview помаранчева кнопка запускає наявний режим самостійного навчання, а «⋯» прибрано. Врахувати `desktop/modules/focused-home/ui.js` та `desktop/modules/learning-path/ui.js`.
-- Дані прогресу й сховище не змінюються. Перед переносом звірити з актуальним production-кодом; публікація тестового сайту не є схваленням перенесення.
+Before publishing: the pictures (table «слово → файл» for approval; 151 new pictures and 99 repeats inside a theme still to make one by one with the owner's «так»), book 1 (`book-words-p6-40.tsv`, not received yet: its shared words will refer to the `b1`-tagged cards), and the release number (296 is a candidate; TEST-051 = 294 and «In welke bak?» = 295 are open too; whichever is published later takes a new number; 293 stays reserved for the rollback).
 
+## TEST-052 — release 297 (integration of candidates 294 / 295 / 296 + overnight quality upgrade) · 9 December 2026
+Owner's TEST-052 brief (8 Dec): autonomous overnight work, publication allowed after the critical checks; 293 stays reserved for the emergency rollback of 292; old numbers are not reused.
 
-## TEST-013 · LerenBe LIFE visual system (очікує ілюстрацій і оцінки користувача)
-- Переносити: `assets/lerenbe-life/` (структура, `visual-manifest.json`, README), `modules/learn-life/visuals.mjs`, зміни `story-ui.mjs` і `story.css` з `life/` — поверх актуального production (звірити з Engine 2.0 на момент переносу).
-- Production додатково: файли в `sw.js` (visuals.mjs, маніфест; ілюстрації — кешувати при показі, не всі наперед), версії `?v=`, тест `tests/life-visuals.cjs` (шлях `life/` → корінь).
-- Сховище й прогрес не змінюються. Не переносити `reference/` у кеш застосунку.
-- Відкрите питання: у референсі художника Ян — «колега, майстер», Петер — «сусід», а в історії 1 сусід — Jan; жінка в жовтій куртці на всіх сценах підписана як Анік, хоча в історіях вона — учениця (Олена). Узгодити ролі до малювання.
+What moves: everything of #91 (TEST-051: audio manager, lesson automation, Lexi states, image catalog), #92 («In welke bak?») and #93 (book 2, A1.2 «🏠 Wonen en diensten») — see their entries above — plus: `modules/card-art/check.js` (new, defer; hides wrong pictures per card), `app.js` (picture check at start, questionPicture, answer pictures after the answer in listening / review, synonym-safe distractors, lesson flow: auto-next and requeue, spell-the-word only with exact pictures), `modules/card-art/art.js` (per-card 3D), `modules/learning-path/ui.js` (neutral card, synonym-safe options), `modules/course-player/ui.js` (neutral card, check on EN / FR packs), `modules/companion/*` (Lexi correct / support), `modules/design-system/learning.css`, `modules/book-words/data.js` (zijaanzicht = profiel, bon = boete), `index.html`, `sw.js` (`leren-be-v297`, +3 files). Data and tools only (not loaded by the app): `data/picture-audit.json`, `data/picture-library.json`, `tools/images/*.cjs`, `docs/image-generation/test-052/`.
 
-## TEST-014 · Персонажі LIFE і Anastasia (очікує ілюстрацій і оцінки користувача)
-- Разом із TEST-013 переносити: маніфест v2, `ART_REQUEST.md`, оновлені `visuals.mjs`, `story-ui.mjs`, `story.css`.
-- **Olena → Anastasia у production:** змінити 2 репліки й переклади в `modules/learn-life/stories/first-day.mjs`, записати 2 нові фрази обома голосами (`tools/collect-life-audio.mjs` + `make-audio-azure.sh`), фільтр списку повторення в `story-engine.mjs` (стара фраза зникає, прогрес лишається). Ідентифікатори сцен не змінюються.
-- Перед малюванням супермаркету: рішення Tom/Lien ↔ Sofie. Можливий збіг імені Peter з AI-персонажем основного курсу.
+Progress: no storage migration. Card IDs unchanged. New keys: `leren_audio_prefs` (TEST-051 audio settings; it reads the older `leren_auto_speech`), `leren_afval_v1` (game progress); the TEST-051 prototype page only: `leren_proto051_*`. Nothing personal; all stay on the device. A card's hidden picture changes nothing in its progress.
 
-## TEST-016 · Нова головна (очікує фінальної графіки й схвалення)
-Безпечне перенесення в production — окремими PR, кожен із тестами й без зміни даних прогресу:
-1. **Код без графіки:** `modules/home-v2/{ui.js,style.css}`, виклик у `modules/learning-path/ui.js` (hero(): homeTop, приховування старого перемикача рівнів і картки прогресу), рядки в `index.html` і `sw.js` (+ підняти `?v=` і `RELEASE_VERSION`/кеш), `img/home/home-visuals.json` (усе missing → CSS-заповнювач), оптимізований котик. Тест `tests/home-v2.cjs` (шлях `app/` → корінь; CSP-перевірку замінити на production-CSP). Сховище, Firebase, App Check, XP не змінюються.
-2. **Графіка Codex:** після схвалення фінальних `home-hero-desktop/mobile.webp` і `life-promo-*.webp` — додати файли, у маніфесті `approved` + справжні розміри; HERO не кешувати наперед усім (лише при показі).
-3. **LIFE:** TEST-013/014 (візуальна система, Anastasia з новими записами).
-4. Після кожного кроку — перевірка на lerenbe.com (версія в `sw.js`), фізичний телефон користувача, можливість відкоту (вимкнути модуль: без `LerenHomeV2` повертається старий банер).
+Rollback: forward only — publish the content of 7c3b3e23 (292) under a NEW number 298 (new Service Worker cache name), never by re-using 292 / 293 / 294–296. Backup branch: `backup/pre-test-052`.
+Published 9 December 2026 ≈ 00:20 (Europe/Brussels): PR #94 merged at the tested SHA f3989559 (CI success, run 48180362646) → main 18105f7a; GitHub Pages deploy success; live `sw.js` = `leren-be-v297`, app files byte-identical to main; production smoke test with a synthetic learner passed. Worker, Firebase Rules, Firestore and DNS untouched.
 
-## TEST-017 · Фінальна графіка головної (очікує оцінки користувача; у production не переносити без схвалення)
-- Файли (шляхи від кореня сайту в production): `img/home/home-hero-desktop.webp` (1920×1080, 341 КБ), `img/home/home-hero-mobile.webp` (1280×800, 220 КБ), `img/home/cat-welcome.webp`, `img/home/cat-celebrate.webp` (512×512, альфа), `img/home/home-visuals.json` v2. Залежить від кроку 1 TEST-016 (модуль `home-v2`); міграцій сховища немає, прогрес не зачіпається.
-- HERO — похідні від чернеток Codex (C → ПК, A → телефон), не нові малюнки. Перед перенесенням користувач вирішує: лишити ці версії чи чекати нових від Codex (файли замінюються за тими самими шляхами, у маніфесті змінити лише розміри, якщо інші).
-- **Не готово:** `life-promo-desktop.webp`, `life-promo-mobile.webp` (`missing`) — потрібен малюнок вокзалу; справжні нові пози котика. Пози котика в інтерфейсі ще не підключені.
-- Під час перенесення: HERO не додавати в `APP_FILES`; підняти `RELEASE_VERSION`/кеш, щоб оновився закешований `home-visuals.json`; кандидати `img/home/home-hero-option-*.webp` у production не переносити.
+## TEST-053 — release 298 (voice, audio & learning experience) · 9 December 2026
+Owner's TEST-053 brief (9 Dec): fix BUG-001 (auto speech), BUG-002 (auto-advance), BUG-003 (Lexi does not recognise Ukrainian); publication allowed after the critical checks.
 
-## TEST-018 · Якість і мобільний режим LIFE (очікує оцінки користувача)
-- Переносити разом із TEST-013/014 (або окремим PR поверх них), звіривши з актуальним production Engine 2.0: `story-engine.mjs` (ідемпотентний `finish()`, відповіді після завершення ігноруються), `story-ui.mjs` (черга голосу, зупинка при виході зі сцени, таймери сцени, жіночий голос учня, заміники персонажів, пошкоджені файли, перемальовування сцени при зміні рівня), `visuals.mjs` (`placeholders`, `broken`), `story.css` (повноекранна сцена, горизонтальний режим, 44 px, safe-area), `stories/first-day.mjs` (лише поле `emotion`), `tests/life-quality.cjs` (шлях `life/` → корінь; перевірку CSP звірити з production-CSP).
-- Сховище: ключі й формат (`leren_life_story_v1_*`, `leren_life_xp_v1`, `leren_life_memory_v1`) не змінюються; міграція не потрібна. Правила XP не змінено. Записи голосу не перезаписувались (жіночі записи реплік учня вже є в production `audio/nl-f`).
-- Production додатково: підняти `?v=` модулів і кеш у `sw.js`; перевірити на lerenbe.com і фізичному телефоні (поворот, системний великий шрифт, виріз екрана), бо тут була лише емуляція Chromium.
-- Відкриті рішення: окремий третій голос для Anastasia (зараз як Annick); чи зберігати прогрес усередині сцени (зачепить підрахунок XP першої спроби — потрібне окреме рішення); перемикач мови підказок LIFE (зараз лише українська).
+What moves: `modules/audio-manager/audio.js` (blob: unlock silence, duplicate guard, `advance()` planner with Fast / Normal / Slow / Manual), `app.js` (auto speech in study / review / answers, manifest wait, «enable sound» gate, lesson flow through the planner, speed setting, Lexi microphone language and errors), `modules/learning-path/ui.js`, `modules/course-player/ui.js` (planner, own voice language, setting respected, stop on close), `modules/lexi/chat.js`, `chat.css`, `copy.js` (microphone-language switch, listening state, error messages), `modules/design-system/learning.css`, `index.html`, `sw.js` (`leren-be-v298`, byte ranges for cached audio).
 
-## TEST-019 · Новачок — одразу до першого уроку (очікує оцінки користувача)
-- Переносити окремим PR у production (`app.js`, `index.html`, `sw.js`, `modules/learning-path/ui.js`, `modules/focused-home/{ui.js,style.css}`), підняти версії й кеш. У production немає `modules/home-v2` (TEST-016 ще не перенесено): там назви рівнів простими словами вже є в `focused-home` (`COURSE_COPY`), а речення про CEFR потрібно додати до перемикача курсів `LerenFocus.courses`; порядок «наступний урок → курси → вітрина» працює і без home-v2.
-- Окремо варто перенести й без решти змін (це помилки production): порожня дія кнопки «Почати» у вітальному вікні нідерландського маршруту; `row.children.forEach` у кнопках 5/20 хв; вікно без прокрутки на низьких екранах.
-- Сховище: новий ключ `leren_start_known_v1` (лише відповідь на питання); `leren_goal_min`, `poly_ui`, `leren_path_v1`, XP не змінюються, міграція не потрібна. Додати ключ до синхронізації (`modules/sync/merge.js`) — за бажанням.
-- Перевірити на lerenbe.com: новий користувач (інкогніто) на телефоні й ПК, користувач із прогресом, тест `tests/first-lesson.cjs` (шлях `app/` → корінь), фізичний телефон.
+Progress: no storage migration; card IDs and learning data unchanged; nothing is cleared. `leren_audio_prefs` gains `advance` (old `autoAdvance` false → `manual`, otherwise `normal`). New key `leren_lexi_mic_v1` (microphone language choice; device only). No voice is recorded or stored.
 
-## TEST-021 · Свіжі JSON-маніфести в Service Worker (пропозиція, очікує рішення)
-- У production та сама стратегія cache-first для маніфестів аудіо (`audio/*/manifest.json`) і LIFE. Переносити разом із наступним випуском: `freshManifest()` у `sw.js`, адаптувавши `MANIFEST_RE` до шляхів production; тест `tests/sw-manifests.cjs`. Міграція сховища не потрібна.
-
-## TEST-022 · Спокійна головна для новачка (очікує оцінки користувача)
-- Залежить від home v2 (TEST-016/017/020), якої в production ще немає: правило спрощення діє лише з `LerenHomeV2`. Окремо в production можна перенести лише кнопки ≥ 44 px (`focused-home/style.css`, `home-showcase/style.css`). Новий ключ `leren_home_all_v1` (лише вигляд головної); прогрес і XP не змінюються.
-## TEST-020 Learning (beta only; not approved for production)
-- Home V2 learning route reads existing model statistics only; no new storage keys or migration. Chapter actions reuse existing navigation.
-- Four substantial Ukrainian static guides + index under `app/guides/`, linked from home. `noindex,nofollow` remains until editorial/legal/SEO review. Verify official links and Ukrainian/Dutch copy before indexing.
-- No certification, user-count or review claims. No extra JS/image dependencies. Tests: `tests/learning-map-seo.cjs` and full local suite; details in TESTING-JOURNAL.md.
-- Audit 2026-11-13: release 230 (cache name + `?v=` for home-v2 ui/style and learning-path/ui). The route list follows TEST-022's calm rule (folded until 3 lessons). Guides: linguistic fixes, `lang="nl"` on inline Dutch. Before indexing, add canonical and OG for the production URL, remove the test footer, and get a native Flemish review.
+Rollback: forward only — publish the content of 1235083b (297) under a NEW number (299 or the next free one), never by re-using 292–298. Backup branch: `backup/pre-test-053`.
+Published 9 December 2026 ≈ 14:30 (Europe/Brussels): PR #96 merged at the tested SHA 640b1b85 (CI success, run 48305402569) → main 87ce5103; GitHub Pages deploy success (run 48311825386); live `sw.js` = `leren-be-v298`, changed app files byte-identical to main; production smoke test with a synthetic learner passed. Worker, Firebase Rules, Firestore and DNS untouched.

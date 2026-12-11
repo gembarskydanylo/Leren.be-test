@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Control page for tests/lib/ui-checks.cjs: the same kinds of content done right, including the cases each check must
+     NOT report (a scrolling chip row, a cropped picture, a tall line box, a collapsed panel, a link in running text,
+     Ukrainian marked lang="uk", large grey heading, content under a fixed bar). Every check must report nothing here. -->
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI canary · clean</title>
+<style>body{margin:0 0 80px;font:16px/1.4 system-ui,sans-serif;color:#111;background:#fff}section{padding:8px 12px}button{min-height:44px;min-width:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;white-space:nowrap}.chips button{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px;background:#fff;border-top:1px solid #ccc}</style></head>
+<body>
+<section><h1>Clean page</h1><h2 style="font-size:26px;color:#767676">Large grey heading</h2></section>
+<section><div class="chips" aria-label="Filters"><button>All words</button><button>Nouns</button><button>Verbs</button><button>Adjectives</button><button>Numbers</button><button>Phrases</button></div></section>
+<section><div style="width:120px;height:80px;overflow:hidden;border-radius:12px"><img alt="" width="200" height="140" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%2306c'/%3E%3C/svg%3E"></div></section>
+<section><div style="height:30px;overflow:hidden"><h3 style="margin:0;font-size:22px;line-height:38px">Lerenbe.com</h3></div></section>
+<section><div style="width:140px;overflow:hidden;border:1px solid #999"><strong style="display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">My learning route and next step</strong></div>
+<div style="width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"><span>A long label that ends with an ellipsis</span></div></section>
+<section><div style="height:0;overflow:hidden"><p>Collapsed panel text</p><button>Hidden action</button></div></section>
+<section><p>Read <a href="#guide">the beginner guide</a> before the first lesson.</p><p lang="uk">Українська</p><span class="sr">Screen reader only label</span></section>
+<!-- screen-reader-only text inside a narrow box that clips (the LerenBe 290 header: «Lerenbe.com» + a hidden key phrase) -->
+<section><div style="width:120px;overflow:hidden;white-space:nowrap"><h2 style="margin:0;font-size:16px">Brand<span class="sr"> — a long phrase for search engines and screen readers</span></h2></div>
+<div style="width:120px;overflow:hidden;white-space:nowrap">Brand<span style="display:inline-block;width:1px;height:1px;overflow:hidden">a phrase hidden by a 1 px box alone</span></div>
+<span style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">a phrase hidden off screen (the older screen-reader-only pattern)</span></section>
+<section><label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px"><input type="checkbox"> Remind me</label>
+<button aria-label="Settings"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg></button>
+<img alt="Owl mascot" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23090'/%3E%3C/svg%3E"></section>
+<section><p>Score: 120 points</p><p>Level A1.1</p><button>Start the lesson</button><button>Review mistakes</button></section>
+<section style="height:900px"><p>Long page: this content scrolls under the fixed bar below.</p><button style="margin-top:640px">Lower action</button></section>
+<nav class="bar"><button>Home</button><button>Learn</button><button>Words</button></nav>
+</body></html>
