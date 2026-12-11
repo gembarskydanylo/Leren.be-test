@@ -18,11 +18,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Fetch production main for the upgrade test
+      # TEST-057A (Leren.be-test branch only): the app tree is Leren.be release 298, but this repository's main is the old
+      # beta and does not hold the Leren.be release commits the migration tests pin (264 … 284). Fetch them from the public
+      # Leren.be repository (read only), install release 297 as PREV for the upgrade tests, and give the SEO test the
+      # production CNAME for this run only (the branch deliberately carries no CNAME, so it can never claim the domain).
+      - name: Fetch production main and the Leren.be releases for the upgrade tests
         shell: bash
         run: |
           git fetch --no-tags origin main:refs/remotes/origin/main
-          git fetch --no-tags origin 1970e5aaea32ba3f3b1ee28e01e736548b28e889 fddbca97743e0e1f910801c7a2a23b9bd419ee7f
+          git fetch --no-tags https://github.com/gembarskydanylo/Leren.be.git main:refs/remotes/leren/main
+          echo "PREV=1235083b5d18d5ac88674c1092437066f33e9270" >> "$GITHUB_ENV"
+          [ -f CNAME ] || git show refs/remotes/leren/main:CNAME > CNAME
       # Release 282: a PR stacked on an unmerged release branch (e.g. release/281-reliability) also needs that branch, so the
       # migration test can install the previous release and tests/asset-versions.cjs can compare against its published URLs.
       - name: Fetch the PR base branch when it is not main

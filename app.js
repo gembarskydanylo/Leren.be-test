@@ -1404,8 +1404,10 @@ const shown=it=>(artOf(it)?artOf(it)+" ":"")+labelFor(it);
 function stateFor(id){if(!store[id])store[id]={seen:0,correct:0,wrong:0,streak:0,due:0,known:false};if(typeof store[id].streak!=="number")store[id].streak=0;return store[id]}
 // TEST-057A Smart Engine 2.0 (modules/smart/engine.js): the old schedule runs first; the engine records the answer time,
 // hints, lapses and long recalls on the same card state and can only bring the next review EARLIER. No XP here.
+// The learner's typical answer time changes slowly: a median over every card, recomputed at most once a minute.
+let smartTypical={at:0,ms:0};
 function srsUpdate(s,ok,id){const prevT=+s.t||0,prevStreak=+s.streak||0;LerenSRS.update(s,ok);const S=globalThis.LerenSmart;if(!S||id==null)return s;
- try{const now=Date.now(),ms=S.elapsed(id,now),h=S.takeHint(id);S.observe(s,{ok,ms,hint:h,prevT,prevStreak,now});S.adjust(s,{ok,ms,hint:h,typicalMs:S.typicalMs(store),now})}catch(e){}return s}
+ try{const now=Date.now(),ms=S.elapsed(id,now),h=S.takeHint(id);S.observe(s,{ok,ms,hint:h,prevT,prevStreak,now});S.adjust(s,{ok,ms,hint:h,typicalMs:(now-smartTypical.at>6e4?(smartTypical={at:now,ms:S.typicalMs(store)}):smartTypical).ms,now})}catch(e){}return s}
 // One card can sit in two topics (book words refer to existing cards): count it once.
 const allItems=()=>{const seen=new Set();return Object.values(DATA).flatMap(d=>d.items||[]).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id))};
 // Words of one course (its topics); a word card belongs to the course of its topic.
@@ -5650,7 +5652,7 @@ function storyState(){return lsGet("leren_story",{done:[],best:{}})}
 // switched it on in the notebook (leren_mistake_answers_on): leren_mistake_answers is never synced, backed up or sent to AI.
 function logMistake(nl,why,o){const S=globalThis.LerenSmart,x=o||{};
  if(!S){const m=lsGet("leren_mistakes",[]).filter(y=>y.nl!==nl);m.unshift({nl,why,d:dayStr()});lsSet("leren_mistakes",m.slice(0,30));return}
- lsSet("leren_mistakes",S.mistakeAdd(lsGet("leren_mistakes",[]),{nl,why,id:x.id,src:x.src||(typeof why==="string"&&/^[a-z0-9]{2,12}$/.test(why)?why:""),tag:x.tag,ok:x.ok,ex:x.ex},dayStr()));
+ lsSet("leren_mistakes",S.mistakeAdd(lsGet("leren_mistakes",[]),{nl,why,id:x.id,src:x.src||"",tag:x.tag,ok:x.ok,ex:x.ex},dayStr()));
  if(x.chosen&&lsGet("leren_mistake_answers_on",false)===true){const a=lsGet("leren_mistake_answers",{}),k=String(nl).slice(0,160),v=String(x.chosen).slice(0,160);if(a&&typeof a==="object"&&!Array.isArray(a)){a[k]=v;const ks=Object.keys(a);if(ks.length>S.MAX_MISTAKES)delete a[ks[0]];lsSet("leren_mistake_answers",a)}}}
 function storyMap(){
  const st=storyState(),card=gHead("Een dag in België","");

@@ -95,6 +95,10 @@
  //   id (card id), src (mode), n (how often), d0 (first day), tag (grammar topic), ok (the right answer when it differs
  //   from nl), ex (example). The learner's own wrong answer is NOT stored here: this key is synced to the account.
  const MAX_MISTAKES=60,clip=(v,n)=>String(v==null?'':v).slice(0,n);
+ // Games of 298 log their mode code in `why` (logMistake(t,"afval")): that is where it came from, not a meaning. The stored
+ // entry keeps that shape (the key is synced and older releases read it); only the view below moves it to src, so the
+ // notebook does not show «Значення: afval» and a mistakes lesson never offers a mode code as an answer.
+ const MODE_WHY=new Set(['ks','afval','kamer','kamer1','wb']);
  function cleanMistake(x){if(!obj(x)||!String(x.nl||'').trim())return null;const o={nl:clip(x.nl,160),why:clip(x.why,240),d:clip(x.d,10)};
   for(const k of ['id','src','tag','d0'])if(x[k]!=null&&String(x[k]))o[k]=clip(x[k],40);for(const k of ['ok','ex'])if(x[k]!=null&&String(x[k]))o[k]=clip(x[k],200);
   const n=Math.floor(num(x.n));if(n>1)o.n=Math.min(999,n);return o}
@@ -104,7 +108,8 @@
   L.unshift(x);return L.slice(0,MAX_MISTAKES)}
  function mistakeRemove(list,nl){return (Array.isArray(list)?list:[]).filter(m=>!(obj(m)&&m.nl===nl))}
  // Most useful first: how often, then how recent.
- function mistakesRanked(list){return (Array.isArray(list)?list:[]).map(cleanMistake).filter(Boolean).map((m,i)=>({m,i})).sort((a,b)=>(b.m.n||1)-(a.m.n||1)||a.i-b.i).map(o=>o.m)}
+ function viewMistake(m){if(m&&MODE_WHY.has(m.why)){m.src=m.src||m.why;m.why=''}return m}
+ function mistakesRanked(list){return (Array.isArray(list)?list:[]).map(cleanMistake).filter(Boolean).map(viewMistake).map((m,i)=>({m,i})).sort((a,b)=>(b.m.n||1)-(a.m.n||1)||a.i-b.i).map(o=>o.m)}
 
  /* ---- «Робота над помилками»: a personal lesson built on the device from the learner's mistakes (no AI).
     pool: [{id,nl,tr}] words that can serve as wrong options. Each exercise has exactly one right option; options are

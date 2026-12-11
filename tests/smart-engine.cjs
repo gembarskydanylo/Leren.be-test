@@ -66,7 +66,13 @@ assert.deepEqual(biased,[],'biased random sort in: '+biased.join(', '));
 {let L=[{nl:'de fiets',why:'велосипед',d:'2026-11-01'}];L=S.mistakeAdd(L,{nl:'de fiets',why:'велосипед'},'2026-12-01');assert.equal(L.length,1);assert.equal(L[0].n,2);assert.equal(L[0].d0,'2026-11-01');
  for(let i=0;i<100;i++)L=S.mistakeAdd(L,{nl:'w'+i,why:'x'},'2026-12-02');assert.equal(L.length,S.MAX_MISTAKES);
  assert.equal(S.cleanMistake({nl:'<b>x</b>'.repeat(100),why:1}).nl.length,160);assert.equal(S.cleanMistake({why:'no nl'}),null);
- assert(!('chosen' in S.mistakeAdd([],{nl:'a',why:'b',chosen:'my answer'},'2026-12-01')[0]),'the learner answer is never stored in the synced list')}
+ assert(!('chosen' in S.mistakeAdd([],{nl:'a',why:'b',chosen:'my answer'},'2026-12-01')[0]),'the learner answer is never stored in the synced list');
+ // 298 games log their mode code as `why`: stored as before (synced, older releases read it), shown as the source, never as
+ // a meaning; a real one-word meaning stays a meaning.
+ assert.equal(S.mistakeAdd([],{nl:'de pizzadoos',why:'afval'},'2026-12-01')[0].why,'afval','stored shape unchanged');
+ const g=S.mistakesRanked([{nl:'de pizzadoos',why:'afval',d:'2026-11-01'},{nl:'de keuken',why:'kitchen',d:'2026-11-02'},{nl:'gaan: ik ga · ging · ben gegaan',why:'ks',d:'2026-11-03'}]);
+ assert.deepEqual(g.map(m=>[m.why,m.src||'']),[['','afval'],['kitchen',''],['','ks']]);
+ assert.equal(S.mistakeLesson(g,[{nl:'de keuken',tr:'kitchen'},{nl:'de tafel',tr:'table'},{nl:'de stoel',tr:'chair'},{nl:'het raam',tr:'window'}],{n:3,tr:m=>m.why||''}).flatMap(e=>(e.options||[]).map(o=>o.text)).filter(t=>t==='afval'||t==='ks').length,0,'a mode code is never an answer option')}
 
 // ---- 7. AI summary: only level, topic tags and up to 5 words.
 {const o=S.aiSummary({level:'a12',topics:[{tag:'omdat'},'perfectum','<script>','x'.repeat(40),'inversie'],words:['de fiets','<img src=x onerror=alert(1)>','a','b','c','d','e'],name:'Anna'});
