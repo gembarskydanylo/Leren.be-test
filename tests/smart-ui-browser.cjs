@@ -30,7 +30,7 @@ const SHOTS=process.env.SHOTS||'';
   const n0=await page.locator('#smartPlan .sm-opt').count();assert(n0>=2&&n0<=4);
   const order1=await page.locator('#smartPlan .sm-opt').allTextContents();await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
   assert.deepEqual(await page.locator('#smartPlan .sm-opt').allTextContents(),order1,'options do not move');
-  await page.locator('#smartPlan .sm-opt').first().click();await page.waitForSelector('#smartPlan .sm-fb, #smartPlan .sm-next');
+  await page.locator('#smartPlan .sm-opt').first().click();await page.waitForSelector('#smartPlan .sm-next'); // the feedback box is empty (hidden) after a right answer: wait for «Next», which always appears
   const after=await page.evaluate(()=>({score,seen:Object.values(store).reduce((a,s)=>a+(s.seen||0),0)}));
   assert.equal(after.seen,before.seen+1,'one answer = one recorded answer');assert(after.score-before.score===0||after.score-before.score===10||after.score-before.score===2,'XP from the existing rule only');
   assert.equal(await page.locator('#smartPlan .sm-opt.correct').count(),1,'exactly one right option is marked');
