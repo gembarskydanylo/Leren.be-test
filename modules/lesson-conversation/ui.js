@@ -1,88 +1,168 @@
+/* Conversation UI 2.0 (release 292): a message history (coach on the left, learner on the right), compact listen / hint
+   buttons, text or voice input (the transcript is editable and never sent automatically), short feedback per status, retry,
+   skip, exit and resume, and a summary built from the learner's own answers. The sample answer is shown as help only. */
 (() => {
  'use strict';
  const api=globalThis.LerenLessonConversation;
  const rows={
   try:['Спробувати розмову за темою','Try a topic conversation','Essayer un dialogue du thème','جرّب محادثة عن الموضوع'],
-  talk:['Поговорити після уроку','Talk after the lesson','Parler après la leçon','تحدّث بعد الدرس'],resume:['Продовжити розмову','Resume conversation','Reprendre la conversation','تابع المحادثة'],with:['Розмова з','Conversation with','Conversation avec','محادثة مع'],guided:['Керований діалог · 3 репліки','Guided dialogue · 3 turns','Dialogue guidé · 3 répliques','حوار موجّه · ٣ ردود'],intro:['Дай свою відповідь нідерландською. Підказки допоможуть, якщо бракує слів.','Answer in Dutch. Use a hint if you need words.','Réponds en néerlandais. Utilise une aide si les mots te manquent.','أجب بالهولندية. استخدم تلميحاً إذا احتجت كلمات.'],
-  listen:['Послухати','Listen','Écouter','استمع'],answer:['Твоя відповідь нідерландською','Your answer in Dutch','Ta réponse en néerlandais','إجابتك بالهولندية'],send:['Перевірити відповідь','Check my answer','Vérifier ma réponse','تحقّق من إجابتي'],mic:['Відповісти голосом','Answer by voice','Répondre à voix haute','أجب بصوتك'],stop:['Зупинити мікрофон','Stop microphone','Arrêter le micro','أوقف الميكروفون'],recording:['Слухаю… Після розпізнавання перевір текст і натисни «Перевірити відповідь».','Listening… Check the transcript before sending.','J’écoute… Vérifie le texte reconnu avant de l’envoyer.','أستمع… راجع النص المتعرّف عليه قبل إرساله.'],recognized:['Перевір розпізнаний текст. Його можна виправити перед надсиланням.','Check the recognised text. You can edit it before sending.','Vérifie le texte reconnu. Tu peux le corriger avant de l’envoyer.','راجع النص المتعرّف عليه. يمكنك تعديله قبل الإرسال.'],micError:['Не вдалося розпізнати голос. Спробуй ще раз або напиши відповідь.','Speech could not be recognised. Try again or type your answer.','La voix n’a pas été reconnue. Réessaie ou écris ta réponse.','تعذّر التعرّف على الكلام. حاول مجدداً أو اكتب إجابتك.'],
-  hint1:['Покажи початок фрази','Show a sentence starter','Montrer le début','اعرض بداية الجملة'],hint2:['Дай приклад відповіді','Show an example answer','Donner un exemple','اعرض مثالاً للإجابة'],hint3:['Поясни українською','Explain in English','Explique en français','اشرح بالعربية'],insert:['Вставити початок','Use starter','Utiliser le début','استخدم البداية'],
-  fits:['Відповідь підходить до цієї репліки.','Your answer fits this turn.','Ta réponse convient à cette réplique.','إجابتك مناسبة لهذا الرد.'],limits:['Це керована практика змісту й окремих мовних форм. Вона не оцінює вимову й не перевіряє всі можливі помилки.','This guided practice checks intent and selected language patterns. It does not score pronunciation or detect every error.','Cet exercice vérifie le sens et certaines formes. Il n’évalue pas la prononciation ni toutes les erreurs possibles.','يتحقق هذا التدريب من المعنى وبعض الصيغ. لا يقيّم النطق ولا يكشف جميع الأخطاء.'],unknown:['Не вдалося підтвердити цю відповідь за зразком. Вона може бути правильною — спробуй інше формулювання або скористайся прикладом.','This answer could not be confirmed against the pattern. It may be correct — try another wording or use the example.','Cette réponse n’a pas pu être confirmée par le modèle. Elle peut être correcte : reformule ou utilise l’exemple.','لم يمكن تأكيد هذه الإجابة وفق النمط. قد تكون صحيحة؛ جرّب صياغة أخرى أو استخدم المثال.'],
-  correction:['Зверни увагу на форму','Notice this language pattern','Observe cette forme','انتبه لهذه الصيغة'],said:['Твоя фраза','Your sentence','Ta phrase','جملتك'],better:['Виправлений фрагмент у фразі','Corrected pattern in your sentence','Forme corrigée dans ta phrase','الصيغة المصحّحة في جملتك'],retry:['Спробувати відповідь ще раз','Try answering again','Réessayer ma réponse','حاول الإجابة مجدداً'],example:['Продовжити з прикладом','Continue with the example','Continuer avec l’exemple','تابع باستخدام المثال'],next:['Наступна репліка','Next turn','Réplique suivante','الرد التالي'],
-  practise:['Закріпити виправлення','Practise the correction','Pratiquer la correction','تدرّب على التصحيح'],repeat:['Повтори або напиши виправлену фразу','Repeat or type the corrected sentence','Répète ou écris la phrase corrigée','كرّر أو اكتب الجملة المصحّحة'],repeatCheck:['Перевірити повторення','Check repetition','Vérifier la répétition','تحقّق من التكرار'],repeatAgain:['Спробуй повторити саме показану фразу. Регістр і розділові знаки не важливі.','Repeat the sentence shown. Capitalisation and punctuation do not matter.','Répète la phrase affichée. Majuscules et ponctuation ne comptent pas.','كرّر الجملة المعروضة. لا تؤثر الأحرف الكبيرة وعلامات الترقيم.'],transfer:['Тепер застосуй правило в новому реченні','Now use the rule in a new sentence','Applique la règle à une nouvelle phrase','طبّق القاعدة في جملة جديدة'],words:['Використай усі слова й почни з','Use every word and begin with','Utilise tous les mots et commence par','استخدم جميع الكلمات وابدأ بـ'],transferCheck:['Перевірити нове речення','Check new sentence','Vérifier la nouvelle phrase','تحقّق من الجملة الجديدة'],transferAgain:['Перевір порядок слів. Використай усі слова й почни з указаного слова.','Check the word order. Use every word and start with the indicated word.','Vérifie l’ordre. Utilise tous les mots et commence par le mot indiqué.','راجع ترتيب الكلمات. استخدم كل الكلمات وابدأ بالكلمة المحدّدة.'],show:['Показати відповідь','Show answer','Afficher la réponse','اعرض الإجابة'],practised:['Виправлення закріплено: фразу повторено й правило застосовано в новому реченні.','Correction practised: sentence repeated and rule used in a new sentence.','Correction pratiquée : phrase répétée et règle appliquée à une nouvelle phrase.','تدرّبت على التصحيح: كرّرت الجملة وطبّقت القاعدة في جملة جديدة.'],
-  finished:['Розмову завершено!','Conversation complete!','Conversation terminée !','اكتملت المحادثة!'],independent:['Самостійних відповідей','Independent answers','Réponses autonomes','إجابات مستقلة'],assisted:['Із підказкою або виправленням','With hints or corrections','Avec aide ou correction','باستخدام التلميحات أو التصحيح'],corrections:['Виправлень під час цієї розмови','Corrections during this conversation','Corrections pendant cette conversation','تصحيحات أثناء هذه المحادثة'],noXp:['Це практика без додаткових балів. Твої бали за урок збережені.','This practice adds no extra points. Your lesson points are preserved.','Cet exercice n’ajoute pas de points. Tes points de leçon sont conservés.','هذا التدريب لا يضيف نقاطاً. نقاط درسك محفوظة.'],again:['Повторити розмову','Repeat conversation','Refaire la conversation','كرّر المحادثة'],continue:['До наступного уроку','Continue to the next lesson','Passer à la leçon suivante','تابع إلى الدرس التالي'],ai:['Вільна розмова з AI через інтернет','Free AI conversation online','Conversation libre avec l’IA en ligne','محادثة حرة مع الذكاء الاصطناعي عبر الإنترنت'],
-  saved:['Репліки й місце в розмові зберігаються на цьому пристрої. Мікрофон використовує розпізнавання мовлення браузера.','Replies and your place are saved on this device. The microphone uses browser speech recognition.','Les répliques et ta place sont conservées sur cet appareil. Le micro utilise la reconnaissance vocale du navigateur.','تُحفظ الردود ومكانك على هذا الجهاز. يستخدم الميكروفون التعرّف على الكلام في المتصفح.'],memory:['Сховище недоступне. Розмова збережеться лише на відкритій сторінці.','Storage is unavailable. This conversation lasts while the page is open.','Stockage indisponible. La conversation dure tant que la page reste ouverte.','التخزين غير متاح. تستمر المحادثة ما دامت الصفحة مفتوحة.'],vocab:['Слова з твого уроку','Words from your lesson','Mots de ta leçon','كلمات من درسك']
+  talk:['Поговорити після уроку','Talk after the lesson','Parler après la leçon','تحدّث بعد الدرس'],resume:['Продовжити розмову','Resume conversation','Reprendre la conversation','تابع المحادثة'],with:['Розмова з','Conversation with','Conversation avec','محادثة مع'],
+  guided:['Керований діалог','Guided dialogue','Dialogue guidé','حوار موجّه'],chapterReview:['Повторення теми','Topic review','Révision du thème','مراجعة الموضوع'],
+  chapterNote:['Окремої розмови для цього уроку ще немає — це загальна розмова за темою розділу.','This lesson has no conversation of its own yet — this is the chapter’s general conversation.','Cette leçon n’a pas encore de dialogue propre — voici le dialogue général du chapitre.','لا توجد محادثة خاصة بهذا الدرس بعد — هذه محادثة عامة عن موضوع الفصل.'],
+  autoSpeak:['Озвучувати репліки','Read lines aloud','Lire les répliques','اقرأ الردود بصوت'],speed:['Швидкість','Speed','Vitesse','السرعة'],turnOf:['Репліка','Turn','Réplique','الرد'],
+  intro:['Відповідай нідерландською — текстом або голосом.','Answer in Dutch — type or speak.','Réponds en néerlandais — à l’écrit ou à voix haute.','أجب بالهولندية — كتابةً أو صوتاً.'],
+  listen:['Послухати','Listen','Écouter','استمع'],answer:['Твоя відповідь нідерландською','Your answer in Dutch','Ta réponse en néerlandais','إجابتك بالهولندية'],send:['Надіслати','Send','Envoyer','أرسل'],
+  mic:['Голосом','Voice','Voix','بالصوت'],stop:['Зупинити','Stop','Arrêter','أوقف'],
+  recording:['Слухаю… Говори нідерландською.','Listening… Speak Dutch.','J’écoute… Parle néerlandais.','أستمع… تكلّم بالهولندية.'],
+  recognized:['Перевір текст і натисни «Надіслати».','Check the text, then tap Send.','Vérifie le texte, puis touche Envoyer.','راجع النص ثم اضغط أرسل.'],
+  micError:['Голос не розпізнано. Спробуй ще раз або напиши.','Speech not recognised. Try again or type.','Voix non reconnue. Réessaie ou écris.','لم يُتعرّف على الصوت. حاول مجدداً أو اكتب.'],
+  micDenied:['Немає доступу до мікрофона. Дозволь його в налаштуваннях браузера або напиши відповідь.','No microphone access. Allow it in the browser settings or type your answer.','Pas d’accès au micro. Autorise-le dans le navigateur ou écris ta réponse.','لا يوجد إذن للميكروفون. اسمح به في إعدادات المتصفح أو اكتب إجابتك.'],
+  micOffline:['Без інтернету розпізнавання голосу недоступне. Напиши відповідь.','Voice recognition needs the internet. Type your answer.','La reconnaissance vocale nécessite Internet. Écris ta réponse.','التعرّف على الصوت يحتاج إلى الإنترنت. اكتب إجابتك.'],
+  echoHeard:['У тексті є саме запитання — ми його прибрали. Перевір відповідь.','The question itself was heard too — we removed it. Check your answer.','La question a aussi été entendue — nous l’avons retirée. Vérifie ta réponse.','سُمع السؤال نفسه أيضاً — حذفناه. راجع إجابتك.'],
+  hint1:['Початок','Starter','Début','البداية'],hint2:['Приклад','Example','Exemple','مثال'],hint3:['Переклад','Translation','Traduction','الترجمة'],insert:['Вставити початок','Use starter','Utiliser le début','استخدم البداية'],
+  correct:['Чудово! Відповідь підходить.','Great! Your answer fits.','Bravo ! Ta réponse convient.','رائع! إجابتك مناسبة.'],
+  minor:['Добре! Є дрібна помилка.','Good! One small mistake.','Bien ! Une petite erreur.','جيد! يوجد خطأ صغير.'],
+  context:['Фраза правильна, але тут краще так:','Correct phrase, but here this fits better:','Phrase correcte, mais ici on dit plutôt :','العبارة صحيحة، لكن هنا الأفضل:'],
+  better:['Краще:','Better:','Mieux :','الأفضل:'],
+  echoTip:['Порада: запитання повторювати не потрібно — одразу відповідай.','Tip: no need to repeat the question — just answer.','Astuce : inutile de répéter la question — réponds directement.','نصيحة: لا داعي لتكرار السؤال — أجب مباشرة.'],
+  shortTip:['Коротка відповідь — це нормально. Повне речення:','A short answer is fine. Full sentence:','Une réponse courte, c’est bien. Phrase complète :','الإجابة القصيرة جيدة. الجملة الكاملة:'],
+  clarify:['Схоже, це ще не відповідь на запитання. Спробуй ще раз.','That does not answer the question yet. Try again.','Ce n’est pas encore une réponse à la question. Réessaie.','هذه ليست إجابة عن السؤال بعد. حاول مجدداً.'],
+  negation:['Ти сказав «ні / не». Спробуй відповісти ствердно.','You said “not”. Try a positive answer.','Tu as dit « ne… pas ». Essaie une réponse affirmative.','قلت «لا». جرّب إجابة مثبتة.'],
+  notTarget:['Напиши відповідь нідерландською.','Write your answer in Dutch.','Écris ta réponse en néerlandais.','اكتب إجابتك بالهولندية.'],
+  offTopic:['Гарне речення, але воно про інше. Подивись на запитання ще раз.','Nice sentence, but it answers another question. Look at the question again.','Belle phrase, mais elle répond à une autre question. Relis la question.','جملة جميلة، لكنها تجيب عن سؤال آخر. انظر إلى السؤال مجدداً.'],
+  unverified:['Не можу перевірити цю відповідь автоматично. Вона може бути правильною — продовжуй без штрафу.','I can’t check this answer automatically. It may be right — continue without a penalty.','Je ne peux pas vérifier cette réponse automatiquement. Elle peut être juste — continue sans pénalité.','لا أستطيع التحقّق من هذه الإجابة تلقائياً. قد تكون صحيحة — تابع دون عقوبة.'],
+  aiChecking:['Перевіряю з AI…','Checking with AI…','Vérification avec l’IA…','أتحقّق بالذكاء الاصطناعي…'],
+  aiChecked:['Перевірено AI','Checked by AI','Vérifié par l’IA','تحقّق منه الذكاء الاصطناعي'],
+  aiFailed:['AI зараз недоступний — продовжуй без штрафу.','AI is unavailable right now — continue without a penalty.','L’IA est indisponible — continue sans pénalité.','الذكاء الاصطناعي غير متاح الآن — تابع دون عقوبة.'],
+  retry:['Ще раз','Try again','Réessayer','حاول مجدداً'],skip:['Пропустити','Skip','Passer','تخطَّ'],next:['Далі','Next','Suivant','التالي'],exit:['Вийти','Exit','Quitter','خروج'],
+  limits:['Перевіряється зміст і окремі форми, не вимова.','Content and selected forms are checked, not pronunciation.','Le sens et certaines formes sont vérifiés, pas la prononciation.','يُتحقّق من المعنى وبعض الصيغ، لا من النطق.'],
+  finished:['Розмову завершено!','Conversation complete!','Conversation terminée !','اكتملت المحادثة!'],
+  independent:['Самостійно','On your own','En autonomie','بمفردك'],assisted:['З підказкою','With a hint','Avec une aide','بتلميح'],examples:['За прикладом','From the example','Avec l’exemple','من المثال'],
+  minorCount:['Дрібні помилки','Small mistakes','Petites erreurs','أخطاء صغيرة'],unverifiedCount:['Без автоматичної перевірки','Not checked automatically','Non vérifiées automatiquement','دون تحقّق تلقائي'],skipped:['Пропущено','Skipped','Passées','تم تخطيها'],
+  yourAnswers:['Твої відповіді','Your answers','Tes réponses','إجاباتك'],skippedItem:['(пропущено)','(skipped)','(passée)','(تم التخطي)'],
+  wordsUsed:['Слова уроку, які ти використав','Lesson words you used','Mots de la leçon utilisés','كلمات الدرس التي استخدمتها'],
+  review:['Що повторити','What to review','À revoir','ما يجب مراجعته'],
+  noXp:['Розмова — це практика: бали за урок уже збережені, додаткових балів немає.','This conversation is practice: your lesson points are saved; it adds no extra points.','Cette conversation est un entraînement : tes points de leçon sont enregistrés, sans points en plus.','هذه المحادثة تدريب: نقاط درسك محفوظة ولا تضيف نقاطاً إضافية.'],
+  again:['Повторити розмову','Repeat conversation','Refaire la conversation','كرّر المحادثة'],continue:['До наступного уроку','Continue to the next lesson','Passer à la leçon suivante','تابع إلى الدرس التالي'],
+  ai:['Вільна розмова з AI через інтернет','Free AI conversation online','Conversation libre avec l’IA en ligne','محادثة حرة مع الذكاء الاصطناعي عبر الإنترنت'],
+  saved:['Збережено на цьому пристрої.','Saved on this device.','Enregistré sur cet appareil.','حُفظ على هذا الجهاز.'],
+  memory:['Не вдалося зберегти: розмова триває лише на відкритій сторінці.','Could not save: the conversation lasts only while this page is open.','Échec de l’enregistrement : la conversation dure tant que la page est ouverte.','تعذّر الحفظ: تستمر المحادثة ما دامت الصفحة مفتوحة.'],
+  vocab:['Слова з уроку','Lesson words','Mots de la leçon','كلمات الدرس'],
+  // kept for older callers and translations
+  fits:['Відповідь підходить до цієї репліки.','Your answer fits this turn.','Ta réponse convient à cette réplique.','إجابتك مناسبة لهذا الرد.']
  };
  const tr=(key,lang)=>rows[key]?.[api.langs.indexOf(lang)]||rows[key]?.[0]||key;
+ const ICON={correct:'✓',correct_with_minor_errors:'✓',needs_clarification:'?',off_topic:'↺',unverified:'•'};
  function createView(model,bridge){
-  let generation=0,recording=false,message='',showTransfer=false;
+  let generation=0,recording=false,message='',aiBusy=null,spoken=null;
   const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
   const nl=e=>{e.lang='nl';e.dir='ltr';return e};
   function cancel(){generation++;recording=false;bridge.stopListening?.()}
+  // AI check of an «unverified» answer: only when the bridge offers it (consent, online, budget are checked there).
+  function maybeAi(lang){
+   const p=model.state.pending,token=model.token(),turn=model.current();
+   if(!p||p.status!=='unverified'||p.aiState||!turn||!bridge.aiCheck||aiBusy===token)return;
+   const allowed=bridge.aiCheckAllowed?bridge.aiCheckAllowed():true;
+   if(!allowed){model.aiState(token,'off');return}
+   aiBusy=token;model.aiState(token,'pending');
+   Promise.resolve().then(()=>bridge.aiCheck({question:turn.q,answer:p.original,sample:turn.sample,lang})).then(r=>{aiBusy=null;model.applyAi(token,p.original,r)||model.aiState(token,'failed');if(model.token()===token)bridge.render()},()=>{aiBusy=null;model.aiState(token,'failed');if(model.token()===token)bridge.render()});
+  }
   function render(root,lang){
-   cancel();const t=k=>tr(k,lang),state=model.state,turn=model.current(),token=model.token();
-   const rerender=()=>bridge.render(),button=(text,fn,primary=false)=>{const b=node('button',primary?'lp-button lp-primary':'lp-button',text);b.type='button';b.onclick=fn;return b};
-   const speak=text=>{cancel();bridge.speak(text)};
-   const box=node('div','lp-card lc-card'),person=bridge.person();
-   const coach=node('div','lc-coach'),img=node('img');img.src=person.image;img.alt=person.name;img.width=64;img.height=64;
-   const heading=node('div');heading.append(node('span','lp-eyebrow',t('guided')),node('h2','',t('with')+' '+person.name));coach.append(img,heading);box.appendChild(coach);
-   const words=bridge.lessonWords(state.lesson);if(words.length)box.appendChild(node('p','lp-caption',t('vocab')+': '+words.join(' · ')));
-   if(state.stage==='summary'){
-    const stats=model.stats();box.append(node('h3','',t('finished')));
-    const list=node('dl','lc-summary');for(const [key,n] of [['independent',stats.independent],['assisted',stats.assisted],['corrections',stats.corrections]])list.append(node('dt','',t(key)),node('dd','',String(n)));box.appendChild(list);
-    const transcript=node('ol','lc-transcript');for(const r of state.replies)transcript.appendChild(nl(node('li','',r.text)));box.appendChild(transcript);
-    box.append(node('p','lp-caption',t('noXp')),button(t('continue'),()=>{model.pause();bridge.nextLesson()},true),button(t('again'),()=>{model.begin(state.lesson);message='';rerender()}));
-    if(bridge.ai)box.appendChild(button(t('ai'),()=>bridge.ai(model.lesson().chapter)));
-   }else if(turn){
-    box.appendChild(node('p','lp-caption',(state.index+1)+' / 3'));
-    const bubble=node('div','lc-bubble');bubble.append(nl(node('p','lp-word',turn.q)),button('🔊 '+t('listen'),()=>speak(turn.q)));box.appendChild(bubble);
-    if(state.stage==='question'){
-     box.appendChild(node('p','',t('intro')));
-     const hints=node('div','lc-hints');for(let i=1;i<=3;i++){const b=button(t('hint'+i),()=>{model.hint(i);message='';rerender()});b.setAttribute('aria-expanded',String(state.hint>=i));hints.appendChild(b)}box.appendChild(hints);
-     if(state.hint){const help=node('div','lc-help');help.appendChild(nl(node('p','',turn.stem)));if(state.hint>=2)help.append(nl(node('p','',turn.sample)),button('🔊 '+t('listen'),()=>speak(turn.sample)));if(state.hint>=3)help.append(node('p','',turn.translations[lang].q),node('p','',turn.translations[lang].sample));box.appendChild(help)}
-     addForm(t('send'),state.draft,text=>model.submit(text,token),text=>model.draft(text));
-    }else if(state.stage==='feedback'){
-     const p=state.pending,feedback=node('div','lc-feedback');feedback.setAttribute('role','status');
-     feedback.append(node('strong','',t(p.kind==='ok'?'fits':p.kind==='unconfirmed'?'unknown':'correction')),node('p','lp-caption',t('said')),nl(node('p','lc-reply',p.original)));
-     if(p.kind==='correction'){
-      feedback.append(node('p','lp-caption',t('better')),nl(node('p','lc-reply',p.corrected)),node('p','',api.RULES[p.rule].explain[api.langs.indexOf(lang)]),button('🔊 '+t('listen'),()=>speak(p.corrected)));
-      if(p.practised)feedback.appendChild(node('p','lc-success',t('practised')));
-     }
-     box.appendChild(feedback);
-     if(p.kind==='ok'||p.kind==='correction'&&p.practised)box.appendChild(button(t('next'),()=>{model.next(token);message='';rerender()},true));
-     else{
-      if(p.kind==='correction')box.appendChild(button(t('practise'),()=>{model.repair();showTransfer=false;message='';rerender()},true));
-      box.appendChild(button(t('retry'),()=>{model.retry();message='';rerender()}));
-      box.appendChild(button(t('example'),()=>{model.useExample();message='';rerender()}));
-     }
-    }else if(state.stage==='repeat'||state.stage==='transfer'){
-     const p=state.pending,rule=api.RULES[p.rule],repeat=state.stage==='repeat';
-     box.append(node('h3','',t(repeat?'repeat':'transfer')),node('p','',rule.explain[api.langs.indexOf(lang)]));
-     if(repeat)box.append(nl(node('p','lc-reply',p.corrected)),button('🔊 '+t('listen'),()=>speak(p.corrected)));
-     else{
-      const words=rule.practice.replace(/[.!?]/g,'').split(' ');box.append(node('p','',rule.prompt[api.langs.indexOf(lang)]),node('p','lp-caption',t('words')+' «'+words[0]+'»'),nl(node('p','lc-word-bag',[...words].reverse().join(' · '))));
-      box.appendChild(button(t('show'),()=>{showTransfer=true;rerender()}));if(showTransfer)box.appendChild(nl(node('p','lc-reply',rule.practice)));
-     }
-     addForm(t(repeat?'repeatCheck':'transferCheck'),state.practiceDraft,text=>{const accepted=repeat?model.repeat(text):model.transfer(text);if(accepted){message=''}else message=repeat?'repeatAgain':'transferAgain';return true},text=>{model.practiceDraft(text)});
-    }
+   cancel();const t=k=>tr(k,lang),li=api.langs.indexOf(lang),state=model.state,turns=model.turns(),turn=model.current(),token=model.token(),dlg=model.dialog?.()||{};
+   const rerender=()=>bridge.render();
+   const button=(text,fn,cls='')=>{const b=node('button','lp-button'+(cls?' '+cls:''),text);b.type='button';b.onclick=fn;return b};
+   const prefs=state.prefs||{auto:false,rate:1},speak=text=>{cancel();bridge.speak(text,undefined,undefined,prefs.rate)};
+   const listenBtn=text=>{const b=button('🔊',()=>speak(text),'lc-icon');b.setAttribute('aria-label',t('listen'));b.title=t('listen');return b};
+   const box=node('div','lp-card lc-card lc-v2'),person=bridge.person();
+   const coach=node('div','lc-coach'),img=node('img');img.src=person.image;img.alt=person.name;img.width=48;img.height=48;
+   const heading=node('div');heading.append(node('span','lp-eyebrow',t(dlg.own===false?'chapterReview':'guided')+(turns.length?' · '+Math.min(state.index+1,turns.length)+' / '+turns.length:'')),node('h2','',t('with')+' '+person.name));coach.append(img,heading);
+   const exit=button('✕',()=>{cancel();model.pause();(bridge.exit||bridge.nextLesson)()},'lc-icon lc-exit');exit.setAttribute('aria-label',t('exit'));exit.title=t('exit');coach.appendChild(exit);
+   box.appendChild(coach);
+   if(dlg.scene?.[lang])box.appendChild(node('p','lp-caption lc-scene',dlg.scene[lang]));
+   else if(dlg.own===false&&state.stage!=='summary')box.appendChild(node('p','lp-caption lc-scene',t('chapterNote')));
+   // Listening preferences: compact chips (auto read-aloud, speed).
+   if(state.stage!=='summary'){const pr=node('div','lc-prefs'),auto=button(prefs.auto?'🔊':'🔈',()=>{model.setPrefs({auto:!prefs.auto});rerender()},'lc-chip');auto.setAttribute('aria-pressed',String(!!prefs.auto));auto.setAttribute('aria-label',t('autoSpeak'));auto.title=t('autoSpeak');auto.classList?.add('lc-auto');pr.appendChild(auto);
+    const sp=node('span','lc-speed');sp.setAttribute('role','group');sp.setAttribute('aria-label',t('speed'));for(const r of [0.7,0.85,1]){const b=button(String(r).replace(/^0/,'0')+'×',()=>{model.setPrefs({rate:r});rerender()},'lc-chip lc-rate');b.setAttribute('aria-pressed',String(prefs.rate===r));sp.appendChild(b)}pr.appendChild(sp);box.appendChild(pr)}
+   // History: coach lines and the learner's own answers.
+   const chat=node('ol','lc-chat');chat.setAttribute('aria-live','polite');
+   const coachMsg=(tt,i,current)=>{const m=node('li','lc-msg lc-msg-coach'+(current?' lc-bubble':''));if(tt.scene?.[lang])m.appendChild(node('small','lc-msg-scene',tt.scene[lang]));const row=node('div','lc-msg-row');row.append(nl(node('p','lp-word',tt.q)),listenBtn(tt.q));m.appendChild(row);if(current&&state.hint>=3)m.appendChild(node('small','lc-msg-tr',tt.translations?.[lang]?.q||''));return m};
+   const myMsg=(text,status,extra)=>{const m=node('li','lc-msg lc-msg-me lc-'+(status||'draft'));const p=nl(node('p','',text));m.appendChild(p);if(status){const s=node('span','lc-status',ICON[status]||'');s.setAttribute('aria-hidden','true');m.appendChild(s)}if(extra)m.appendChild(extra);return m};
+   turns.slice(0,state.index).forEach((tt,i)=>{const r=state.replies[i];chat.appendChild(coachMsg(tt,i,false));chat.appendChild(r.skipped?myMsg(t('skippedItem'),null):myMsg(r.text,r.status))});
+   if(turn&&state.stage!=='summary'){chat.appendChild(coachMsg(turn,state.index,true));if(state.stage==='feedback'&&state.pending)chat.appendChild(myMsg(state.pending.original,state.pending.status))}
+   box.appendChild(chat);
+   if(state.stage==='summary')summary();
+   else if(turn&&state.stage==='question')question();
+   else if(turn&&state.stage==='feedback')feedback();
+   const foot=node('p','lp-caption lc-limits',t('limits'));box.appendChild(foot);root.appendChild(box);
+   if(model.lastSaved!==null)root.appendChild(node('p','lp-caption lc-saved',t(model.lastSaved?'saved':'memory')));
+   // Keep the newest message (or the feedback) in view; read the new coach line aloud when the learner asked for it.
+   const gen=generation;setTimeout(()=>{if(gen!==generation)return;const el=box.querySelector?.('.lc-feedback')||box.querySelector?.('.lc-bubble')||box.querySelector?.('.lc-summary');if(state.index>0||state.stage!=='question')el?.scrollIntoView?.({block:'center',behavior:'smooth'});
+    if(prefs.auto&&turn&&state.stage==='question'&&spoken!==token){spoken=token;bridge.speak(turn.q,undefined,undefined,prefs.rate)}},0);
+   function question(){
+    const hints=node('div','lc-hints');
+    for(let i=1;i<=3;i++){const b=button(t('hint'+i),()=>{model.hint(i);message='';rerender()},'lc-chip');b.setAttribute('aria-expanded',String(state.hint>=i));hints.appendChild(b)}
+    hints.appendChild(button(t('skip'),()=>{cancel();model.skip(token);message='';rerender()},'lc-chip lc-skip'));
+    box.appendChild(hints);
+    if(state.hint>=1&&state.hint<=3){const help=node('div','lc-help');help.appendChild(nl(node('p','',turn.stem)));if(state.hint>=2){const row=node('div','lc-msg-row');row.append(nl(node('p','',turn.sample)),listenBtn(turn.sample));help.appendChild(row)}if(state.hint>=3&&turn.translations?.[lang])help.appendChild(node('p','lp-caption',turn.translations[lang].sample));box.appendChild(help)}
+    addForm();
    }
-   box.appendChild(node('p','lp-caption lc-limits',t('limits')));root.appendChild(box);root.appendChild(node('p','lp-caption',t(model.persistent?'saved':'memory')));
-   function addForm(label,value,submit,draft){
-    const form=node('form','lc-form'),lab=node('label','',t('answer')),input=nl(node('textarea'));input.rows=2;input.maxLength=300;input.value=value;input.setAttribute('aria-label',t('answer'));input.autocomplete='off';input.spellcheck=false;input.oninput=()=>draft(input.value);lab.appendChild(input);
-    const status=node('p','lp-caption');status.setAttribute('role','status');status.textContent=message?t(message):'';
-    const send=node('button','lp-button lp-primary',label);send.type='submit';
-    form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()||recording)return;if(submit(input.value)){message=state.stage==='question'?'':message;rerender()}};
-    form.append(lab,status,send);
+   function feedback(){
+    const p=state.pending,fb=node('div','lc-feedback lc-fb-'+p.status);fb.setAttribute('role','status');
+    const s=p.status,ctx=p.reason==='note';
+    const head=s==='correct'?'correct':s==='correct_with_minor_errors'?(ctx?'context':'minor'):s==='off_topic'?'offTopic':s==='unverified'?'unverified':p.reason==='negation'?'negation':p.reason==='not_target'?'notTarget':'clarify';
+    fb.appendChild(node('strong','',t(head)));
+    if(p.corrected&&s!=='needs_clarification'&&s!=='off_topic'){const row=node('div','lc-msg-row');row.append(node('span','lp-caption',ctx?'':t('better')),nl(node('p','lc-reply',p.corrected)),listenBtn(p.corrected));fb.appendChild(row)}
+    if(p.rule&&api.RULES[p.rule])fb.appendChild(node('p','lp-caption',api.RULES[p.rule].explain[li]||''));
+    if(p.ai){fb.appendChild(node('p','lp-caption lc-ai',t('aiChecked')+(p.ai.feedback?': '+p.ai.feedback:'')));if(p.ai.suggestedAnswer&&!p.corrected){const row=node('div','lc-msg-row');row.append(nl(node('p','lc-reply',p.ai.suggestedAnswer)),listenBtn(p.ai.suggestedAnswer));fb.appendChild(row)}}
+    if(s==='unverified'&&p.aiState==='pending')fb.appendChild(node('p','lp-caption lc-ai',t('aiChecking')));
+    if(s==='unverified'&&p.aiState==='failed')fb.appendChild(node('p','lp-caption lc-ai',t('aiFailed')));
+    if(p.short&&s==='correct'){fb.appendChild(node('p','lp-caption',t('shortTip')));const row=node('div','lc-msg-row');row.append(nl(node('p','lc-reply',turn.sample)),listenBtn(turn.sample));fb.appendChild(row)}
+    if(p.echo&&s!=='needs_clarification')fb.appendChild(node('p','lp-caption',t('echoTip')));
+    box.appendChild(fb);
+    const actions=node('div','lc-actions');
+    if(api.ACCEPTED.includes(s))actions.appendChild(button(t('next')+' →',()=>{cancel();model.next(token);message='';rerender()},'lp-primary'));
+    actions.appendChild(button(t('retry'),()=>{model.retry();message='';rerender()},api.ACCEPTED.includes(s)?'':'lp-primary'));
+    if(!api.ACCEPTED.includes(s))actions.appendChild(button(t('skip'),()=>{cancel();model.skip(token);message='';rerender()}));
+    box.appendChild(actions);
+    maybeAi(lang);
+   }
+   function summary(){
+    const st=model.stats();box.appendChild(node('h3','',t('finished')));
+    const list=node('dl','lc-summary');
+    for(const [key,n] of [['independent',st.independent],['assisted',st.assisted],['examples',st.examples],['minorCount',st.minor],['unverifiedCount',st.unverified],['skipped',st.skipped]])if(n||key==='independent')list.append(node('dt','',t(key)),node('dd','',String(n)));
+    box.appendChild(list);
+    const used=(bridge.lessonWords?.(state.lesson)||[]).filter(w=>{const k=api.canon(w).replace(/\s*\.\.\.\s*|\s*…\s*/g,' ').trim();return k&&state.replies.some(r=>!r.skipped&&(' '+api.canon(r.text)+' ').includes(' '+k.split(' ').filter(x=>x.length>1).join(' ')+' '))});
+    if(used.length){box.appendChild(node('h4','lc-sub',t('wordsUsed')));box.appendChild(nl(node('p','lc-words',used.join(' · '))))}
+    const review=state.replies.map((r,i)=>({r,tt:turns[i]})).filter(({r})=>r.skipped||r.status==='correct_with_minor_errors'||r.example);
+    if(review.length){box.appendChild(node('h4','lc-sub',t('review')));const ol=node('ul','lc-review');for(const {r,tt} of review){const item=node('li');item.append(nl(node('span','',tt.q+' → ')),nl(node('strong','',r.corrected||tt.sample)));ol.appendChild(item)}box.appendChild(ol)}
+    box.append(node('p','lp-caption',t('noXp')));
+    const actions=node('div','lc-actions');
+    actions.append(button(t('continue'),()=>{model.pause();bridge.nextLesson()},'lp-primary'),button(t('again'),()=>{model.begin(state.lesson);message='';rerender()}));
+    if(bridge.ai)actions.appendChild(button(t('ai'),()=>bridge.ai(model.lesson().chapter)));
+    box.appendChild(actions);
+   }
+   function addForm(){
+    const form=node('form','lc-form'),input=nl(node('textarea'));input.rows=2;input.maxLength=300;input.value=state.draft;input.placeholder=t('answer');input.setAttribute('aria-label',t('answer'));input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','sentences');input.oninput=()=>model.draft(input.value);input.onfocus=()=>setTimeout(()=>form.scrollIntoView?.({block:'end',behavior:'smooth'}),350); // above the phone keyboard
+    const status=node('p','lp-caption lc-status-line');status.setAttribute('role','status');status.textContent=message?t(message):'';
+    const row=node('div','lc-input-row'),send=node('button','lp-button lp-primary lc-send',t('send'));send.type='submit';
+    form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()||recording)return;cancel();if(model.submit(input.value,token,{voice:message==='recognized'||message==='echoHeard'})){message='';rerender()}};
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit?form.requestSubmit():form.onsubmit(e)}};
+    row.append(input);
     if(bridge.canListen()){
-     const mic=button('🎤 '+t('mic'),()=>{
-      if(recording){cancel();mic.textContent='🎤 '+t('mic');send.disabled=false;status.textContent='';return}
-      const micGeneration=generation;recording=true;mic.textContent='⏹ '+t('stop');send.disabled=true;status.textContent=t('recording');
-      bridge.listen(alts=>{if(generation!==micGeneration)return;const text=Array.isArray(alts)?alts.find(x=>typeof x==='string'):'';if(text){draft(text.slice(0,300));message='recognized'}else message='micError';recording=false;rerender()},()=>{if(generation!==micGeneration)return;recording=false;message='micError';rerender()});
-     });form.appendChild(mic);
+     const mic=button('🎤',()=>{
+      if(recording){cancel();mic.textContent='🎤';mic.classList.remove('rec');send.disabled=false;status.textContent='';return}
+      if(globalThis.navigator&&navigator.onLine===false){message='micOffline';status.textContent=t('micOffline');return}
+      bridge.stop?.(); // the coach's voice must not reach the recogniser
+      const micGeneration=++generation;recording=true;mic.textContent='⏹';mic.classList.add('rec');mic.setAttribute('aria-label',t('stop'));send.disabled=true;status.textContent=t('recording');
+      bridge.listen(alts=>{if(generation!==micGeneration)return;recording=false;let text=Array.isArray(alts)?alts.find(x=>typeof x==='string'&&x.trim()):'';
+        if(text){const q=api.canon(turn.q),c=api.canon(text);let fits=false;try{fits=new RegExp(turn.accept,'u').test(c)}catch{}let m='recognized';if(fits){}else if(q&&c.startsWith(q+' ')){const words=text.trim().split(/\s+/);text=words.slice(q.split(' ').length).join(' ');m='echoHeard'}else if(q&&c===q&&!fits){text='';m='echoHeard'}model.draft(text.slice(0,300));message=m}else message='micError';rerender()},
+       err=>{if(generation!==micGeneration)return;recording=false;const code=typeof err==='string'?err:err?.code||err?.error;message=code==='not-allowed'||code==='service-not-allowed'||code==='micDenied'?'micDenied':code==='network'?'micOffline':'micError';rerender()});
+     },'lc-icon lc-mic');mic.setAttribute('aria-label',t('mic'));mic.title=t('mic');row.appendChild(mic);
     }
-    box.appendChild(form);
+    row.appendChild(send);form.append(row,status);box.appendChild(form);
    }
   }
-  return {render,cancel,clear(){message='';showTransfer=false}};
+  return {render,cancel,clear(){message=''}};
  }
  Object.assign(api,{tr,createView});
 })();

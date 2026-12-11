@@ -1,4 +1,4 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#fff"><!-- ПОЧАТОК ІНТЕРАКТИВНОГО ГОДИННИКА ДЛЯ LERENBE.COM -->
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://static.cloudflareinsights.com; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://www.google.com https://leren-ai.gembarsky-d.workers.dev https://cloudflareinsights.com; frame-src 'self' https://leren-be.firebaseapp.com https://accounts.google.com https://www.google.com; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#fff"><!-- ПОЧАТОК ІНТЕРАКТИВНОГО ГОДИННИКА ДЛЯ LERENBE.COM -->
 <div class="lbe-clock-wrapper">
   <div class="lbe-clock-card">
     
@@ -9,14 +9,14 @@
     </div>
 
     <nav class="clock-tabs" aria-label="Режим годинника">
-      <button type="button" id="clockLearnTab" class="active" onclick="clockSetMode('learn')">🖐️ Навчання</button>
-      <button type="button" id="clockQuizTab" onclick="clockSetMode('quiz')">🎯 Вистав час</button>
+      <button type="button" id="clockLearnTab" class="active" data-call="clockSetMode" data-arg="learn">🖐️ Навчання</button>
+      <button type="button" id="clockQuizTab" data-call="clockSetMode" data-arg="quiz">🎯 Вистав час</button>
     </nav>
     <div id="clockQuizPanel" class="clock-quiz" hidden>
       <div class="clock-quiz-caption">Послухай або прочитай час і вистав стрілки</div>
       <strong id="clockTarget">half drie</strong>
       <div class="clock-quiz-actions">
-        <button type="button" onclick="clockSpeakTarget()">🔊 Послухати завдання</button>
+        <button type="button" data-call="clockSpeakTarget">🔊 Послухати завдання</button>
         <span id="clockScore">Правильно: 0 / 0</span>
       </div>
       <p id="clockQuizFeedback" aria-live="polite">Вистав час і відпусти стрілку — перевірка через 1 секунду.</p>
@@ -53,8 +53,8 @@
       <div class="lbe-time-row">
         <span class="lbe-digital-pill" id="digitalTime">14:20</span>
         <div class="lbe-quick-hours">
-          <button onclick="changeHour(-1)">−1 година</button>
-          <button onclick="changeHour(1)">+1 година</button>
+          <button data-call="changeHour" data-arg="-1">−1 година</button>
+          <button data-call="changeHour" data-arg="1">+1 година</button>
         </div>
       </div>
 
@@ -67,7 +67,7 @@
       </div>
 
       <div>
-        <button class="lbe-speak-btn" onclick="speakCurrentTime()">
+        <button class="lbe-speak-btn" data-call="speakCurrentTime">
           🔊 Послухати ще раз
         </button>
       </div>
@@ -338,8 +338,10 @@ html,body{margin:0;padding:0;background:transparent}
 .lbe-digital-pill{background:#f2f2f4;color:#24212a;border:1px solid #d5d4da}
 .lbe-logic-hint{background:#1e4430;color:#d4f4dc;border:1px solid #356a48}
 @media(prefers-color-scheme:light){.lbe-clock-card{background:#fff8f0;border-color:#e9d3c1}.lbe-quick-hours button{background:#fff0e4!important;color:#562b13!important;border-color:#ddad83!important}}
+.lbe-hand.is-grabbed{filter:drop-shadow(0 0 5px #ff8100) drop-shadow(0 0 2px #fff)}
 </style>
 
-<script src="./clock.js"></script>
-<script src="./widget.js"></script>
+<script src="../emoji/renderer.js?v=1"></script>
+<script src="./clock.js?v=198"></script>
+<script src="./widget.js?v=198"></script>
 <!-- КІНЕЦЬ ІНТЕРАКТИВНОГО ГОДИННИКА --></body></html>

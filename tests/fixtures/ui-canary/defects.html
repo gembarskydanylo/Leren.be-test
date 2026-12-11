@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Canary for tests/lib/ui-checks.cjs: every block below is a deliberate defect that one check must report
+     (tests/audit-canary-browser.cjs). English interface; the test then marks it right-to-left (the «rtl» defect). -->
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI canary · defects</title>
+<style>body{margin:0;font:16px/1.4 system-ui,sans-serif;color:#111;background:#fff}section{padding:8px 12px}button{min-height:44px;min-width:44px}</style></head>
+<body>
+<section><h1>Deliberate defects</h1></section>
+<!-- overflow: the page scrolls sideways -->
+<section><div id="canary-overflow" style="width:640px;background:#eee">This row is wider than a phone screen.</div></section>
+<!-- offscreen: a button pushed past the window edge -->
+<section><button id="canary-offscreen" style="position:relative;right:-340px">Continue</button></section>
+<!-- clipped: a label cut by a box with overflow hidden -->
+<section><div style="width:120px;overflow:hidden;white-space:nowrap;border:1px solid #999"><span id="canary-clipped">A long label that does not fit</span></div></section>
+<!-- clipped: «screen-reader only» labels whose hiding does not work, so people see them cut: clip without position:absolute,
+     a box that clips its own text but is not 1 × 1 px, and a 1 × 1 px box whose
+     clip does not apply (no position:absolute) and whose text spills out -->
+<section><div style="width:120px;overflow:hidden;white-space:nowrap;border:1px solid #999"><span id="canary-clipped-sr" style="clip:rect(0 0 0 0)">A label meant only for screen readers</span></div>
+<div style="width:120px;overflow:hidden;white-space:nowrap;border:1px solid #999"><span id="canary-clipped-own" style="display:inline-block;overflow:hidden;clip:rect(0 0 0 0)">Another label meant only for screen readers</span></div>
+<div style="width:120px;overflow:hidden;white-space:nowrap;border:1px solid #999"><span id="canary-clipped-1px" style="display:inline-block;width:1px;height:1px;clip:rect(0 0 0 0)">A third label meant only for screen readers</span></div></section>
+<!-- small: a 16 × 16 tap target -->
+<section><button id="canary-small" style="width:16px;height:16px;min-width:0;min-height:0;padding:0;font-size:9px">x</button></section>
+<!-- overlap: two buttons on top of each other -->
+<section style="position:relative;height:64px"><button id="canary-overlap-a" style="position:absolute;inset-inline-start:0;top:0;width:110px">First</button><button id="canary-overlap-b" style="position:absolute;inset-inline-start:60px;top:12px;width:110px">Second</button></section>
+<!-- badText: leaked placeholders -->
+<section><p id="canary-badtext">Score: NaN points</p><p id="canary-object">Level [object Object]</p><p id="canary-template">Hello {name}</p><button id="canary-badlabel" aria-label="undefined">OK</button></section>
+<!-- cyr: Ukrainian in an English interface -->
+<section><p id="canary-cyr">Налаштування</p></section>
+<!-- names: an icon button without a name, an image without alt -->
+<section><button id="canary-names"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#111"/></svg></button>
+<img id="canary-alt" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23c00'/%3E%3C/svg%3E"></section>
+<!-- contrast: light grey text on white (1.9:1) -->
+<section><p id="canary-contrast" style="color:#bbb">Hard to read grey text</p></section>
+<!-- JS errors: an uncaught exception and a console error -->
+<script>setTimeout(() => { throw new Error('canary uncaught error') }); console.error('canary console error')</script>
+</body></html>

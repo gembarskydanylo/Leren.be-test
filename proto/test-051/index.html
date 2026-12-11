@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>LerenBe · Урок 2.0 (прототип TEST-051)</title>
+<link rel="stylesheet" href="./lesson.css?v=1">
+</head>
+<body>
+<!-- TEST-051 interactive prototype: Dutch A1.1, chapter 1, lesson 1 (greetings). Not linked from the app, not in the
+     Service Worker. Progress here is demo-only (sessionStorage), the real XP / lessons are never touched. -->
+<div class="app" id="app">
+  <header class="top">
+    <button class="icon-btn" id="exit" type="button" aria-label="Вийти з уроку">✕</button>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогрес уроку"><span id="bar"></span></div>
+    <div class="xp" aria-live="polite"><span aria-hidden="true">★</span> <b id="xp">0</b></div>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="Налаштування звуку">⚙</button>
+  </header>
+  <main id="stage" class="stage" tabindex="-1"></main>
+  <footer class="bottom" id="bottom"></footer>
+</div>
+
+<div class="sound-gate" id="soundGate" hidden role="alertdialog" aria-labelledby="gateText">
+  <p id="gateText"></p><button type="button" class="btn primary" id="gateBtn"></button>
+</div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <form method="dialog">
+    <h2 id="setTitle"></h2>
+    <label class="row"><span data-t="autoAudio"></span><input type="checkbox" role="switch" data-pref="autoAudio"></label>
+    <label class="row"><span data-t="autoAdvance"></span><input type="checkbox" role="switch" data-pref="autoAdvance"></label>
+    <label class="row"><span data-t="answerSounds"></span><input type="checkbox" role="switch" data-pref="answerSounds"></label>
+    <label class="row"><span data-t="lexiVoice"></span><input type="checkbox" role="switch" data-pref="lexiVoice"></label>
+    <fieldset class="row speeds"><legend data-t="speed"></legend>
+      <label><input type="radio" name="rate" value="0.7"> 0.7×</label>
+      <label><input type="radio" name="rate" value="0.85"> 0.85×</label>
+      <label><input type="radio" name="rate" value="1"> 1×</label>
+    </fieldset>
+    <fieldset class="row"><legend data-t="language"></legend>
+      <select id="uiLang"><option value="uk">Українська</option><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select>
+    </fieldset>
+    <fieldset class="row"><legend data-t="theme"></legend>
+      <select id="theme"><option value="auto" data-t="themeAuto"></option><option value="light" data-t="themeLight"></option><option value="dark" data-t="themeDark"></option></select>
+    </fieldset>
+    <button class="btn primary" value="close" data-t="close"></button>
+  </form>
+</dialog>
+
+<script src="../../modules/audio-manager/audio.js?v=294"></script>
+<script src="./lesson.js?v=1"></script>
+</body>
+</html>

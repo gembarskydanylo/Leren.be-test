@@ -1,0 +1,482 @@
+{
+  "welcome": "👋 <b>Вітаємо в каналі «Українці вчать нідерландську»!</b>\n\nТут ви щодня вчите нідерландську так, як говорять у Фландрії: маленькими кроками й без нудьги.\n\n<b>Що буде в каналі:</b>\n🇧🇪 08:00 — слово дня з озвученням\n💡 вт, чт, сб — граматика й фрази для життя в Бельгії (гемеенте, лікар, школа, робота)\n🧠 19:00 — вікторина: перевірте себе\n\n<b>Маєте питання про нідерландську?</b> Пишіть нашому боту: він пояснить українською й перевірить ваше речення.\n\n<b>Хочете більше практики?</b> Безкоштовний застосунок lerenbe.com: курс A1.1–A1.2 як у CVO, ігри, тести й розмови з AI-викладачем.\n\nЗапрошуйте друзів, які теж вчать нідерландську 💛\n\n<i>Veel succes! Успіхів!</i>",
+  "tips": [
+    "💡 <b>Дієслово — завжди на 2-му місці</b>\n\nУ звичайному реченні дієслово стоїть другим:\n<i>Ik werk vandaag.</i> — Я працюю сьогодні.\n\nЯкщо почати з часу чи місця, підмет «перестрибує» за дієслово (інверсія):\n<i>Vandaag <b>werk ik</b>.</i>\n<i>Om zeven uur <b>sta ik</b> op.</i>\n\n👉 Перевір себе: як сказати «Завтра я йду до школи», починаючи з <i>Morgen</i>? Пиши в коментарях!",
+    "⏰ <b>Пастка: half drie — це НЕ пів на третю по-нашому</b>\n\n<i>Het is half drie</i> = 2:30 (пів години <u>до</u> третьої).\n\n<i>kwart over twee</i> — 2:15\n<i>kwart voor drie</i> — 2:45\n<i>tien over half drie</i> — 2:40\n\nЧерез це запізнюються на зустрічі навіть ті, хто давно в Бельгії 😅\n\n👉 Котра година: <i>vijf voor half acht</i>?",
+    "🚫 <b>niet чи geen?</b>\n\n<b>geen</b> — замість <i>een</i> або перед іменником без артикля:\n<i>Ik heb geen auto.</i> — У мене немає машини.\n<i>Ik drink geen koffie.</i>\n\n<b>niet</b> — у всіх інших випадках:\n<i>Ik werk niet.</i>\n<i>De auto is niet groot.</i>\n<i>Ik drink de koffie niet.</i>\n\n👉 Простий тест: якщо в позитивному реченні було б <i>een</i> — ставимо <b>geen</b>.",
+    "📚 <b>de чи het?</b>\n\nБільшість слів — <b>de</b>. Але <b>het</b> завжди мають:\n• зменшувальні на -je: <i>het meisje, het huisje</i>\n• назви мов: <i>het Nederlands, het Oekraïens</i>\n• дієслово як іменник: <i>het eten, het leven</i>\n\nІнше просто запам'ятовуй разом із артиклем: <i>het huis, het station, het werk, de winkel</i>.\n\n👉 У словнику lerenbe.com артикль завжди показано поруч зі словом.",
+    "🔤 <b>ik slaap — wij slapen</b>\n\nЧому тут одна <i>a</i>, а там дві? Правило відкритого складу:\n• <b>sla-pen</b> — склад відкритий, довгий звук пишемо однією літерою\n• <b>slaap</b> — склад закритий, довгий звук пишемо двома\n\nНавпаки з короткими звуками:\n<i>zwemmen → ik zwem</i>\n<i>zitten → ik zit</i>\n\n👉 У грі «Kort / lang» у застосунку це тренується за 2 хвилини.",
+    "✂️ <b>Дієслова, що «розпадаються»</b>\n\n<i>opstaan</i> (вставати), <i>meenemen</i> (брати з собою), <i>afwassen</i> (мити посуд):\n\n<i>Ik <b>sta</b> om zeven uur <b>op</b>.</i>\n<i>Ik <b>neem</b> een paraplu <b>mee</b>.</i>\n<i>Hij <b>wast</b> niet graag <b>af</b>.</i>\n\nПриставка йде в самий кінець речення.\n\n👉 Склади речення з <i>boodschappen doen</i>: «Я роблю покупки в суботу».",
+    "🙋 <b>u чи jij?</b>\n\n<b>u</b> — ввічливо: у гемеенте, у лікаря, в банку, з незнайомими старшими.\n<i>Kunt u mij helpen?</i>\n\n<b>jij / je</b> — з колегами, сусідами, однолітками.\n\nА у Фландрії в розмові часто почуєте <b>ge / gij</b>:\n<i>Waar woont ge?</i> = <i>Waar woon jij?</i>\nСамим так писати не обов'язково, але розуміти варто 😉",
+    "🇧🇪 <b>Фламандські слова, які почуєте щодня</b>\n\n<b>Amai!</b> — Ого! / Ну й ну!\n<b>Allee</b> — Ну давай / Та ну!\n<b>Merci</b> — дякую (так, у Фландрії теж)\n<b>Dag!</b> — і «привіт», і «бувай»\n<b>Smakelijk!</b> — Смачного!\n<b>Goesting hebben</b> — дуже хотіти: <i>Ik heb goesting in frietjes.</i>\n\n👉 Яке фламандське слово здивувало вас найбільше?",
+    "🩺 <b>До лікаря: фрази, що знадобляться</b>\n\n<i>Ik wil graag een afspraak maken.</i> — Я хочу записатися на прийом.\n<i>Wanneer kan ik langskomen?</i> — Коли можна прийти?\n<i>Ik heb koorts / keelpijn / hoofdpijn.</i>\n<i>Sinds gisteren.</i> — З учора.\n\n<b>huisarts</b> — сімейний лікар, <b>apotheek</b> — аптека.\nВвечері й на вихідних: <b>1733</b> — черговий лікар.\n\n👉 У застосунку є рольова гра «Huisarts» з AI — можна потренуватися наперед.",
+    "🆘 <b>Фрази-рятівники</b>\n\n<i>Kunt u dat herhalen, alstublieft?</i> — Повторіть, будь ласка.\n<i>Kunt u wat trager spreken?</i> — Говоріть трохи повільніше.\n<i>Ik begrijp het niet.</i> — Я не розумію.\n<i>Wat betekent …?</i> — Що означає …?\n<i>Hoe zeg je … in het Nederlands?</i>\n\nФламандці дуже цінують, коли ви пробуєте говорити нідерландською, навіть з помилками 💛",
+    "✍️ <b>d чи dt?</b>\n\nОснова <i>vinden</i> → <b>vind</b>. Далі як завжди:\n<i>ik vind</i>\n<i>jij vindt, hij vindt</i> (основа + t)\n<i>vind jij?</i> (без t, бо jij після дієслова)\n\nТак само <i>worden</i>: <i>ik word, hij wordt</i>.\n\nЦю помилку роблять навіть самі фламандці, тож не засмучуйтесь 😄\n\n👉 Як правильно: <i>Hij word / wordt moe</i>?",
+    "🗣 <b>Дифтонги: ui, ij/ei, ou/au, eu</b>\n\n<b>ui</b> — <i>huis</i> (дім): звук, якого немає в українській\n<b>ij / ei</b> — <i>ijs, trein</i>: звучать однаково\n<b>ou / au</b> — <i>koud, blauw</i>: теж однаково\n<b>eu</b> — <i>deur</i> (двері)\n\n👉 У lerenbe.com → Toets → «Звукова гірка» можна послухати носія й перевірити себе на 10 словах.",
+    "➕ <b>Множина без болю</b>\n\nЗазвичай <b>-en</b>: <i>boek → boeken, fiets → fietsen</i>\nПісля -el, -er, -em, -en, -je: <b>-s</b>: <i>tafel → tafels, meisje → meisjes</i>\nНа голосну: <b>'s</b>: <i>auto → auto's, foto → foto's</i>\n\nВинятки, які треба знати: <i>kind → kinderen, ei → eieren, stad → steden</i>.\n\nУ множині артикль завжди <b>de</b>: <i>het huis → de huizen</i>.",
+    "🏛 <b>У гемеенте</b>\n\n<i>Ik ben verhuisd.</i> — Я переїхав(ла).\n<i>Ik wil mijn adres veranderen.</i> — Хочу змінити адресу.\n<i>Ik heb een afspraak om tien uur.</i>\n\nСлова: <b>de identiteitskaart</b> (ID-картка), <b>de adreswijziging</b> (зміна адреси), <b>de wijkagent</b> (дільничний, прийде перевірити адресу), <b>het loket</b> (віконце).\n\n👉 У застосунку є AI-сценка «Gemeente».",
+    "🔧 <b>Modale werkwoorden</b>\n\n<b>kunnen</b> (могти), <b>willen</b> (хотіти), <b>moeten</b> (мусити), <b>mogen</b> (можна)\n\nДруге дієслово — в кінці, у формі інфінітива:\n<i>Ik <b>moet</b> morgen <b>werken</b>.</i>\n<i><b>Mag</b> ik hier <b>parkeren</b>?</i>\n<i>Wij <b>willen</b> naar Gent <b>gaan</b>.</i>\n\n👉 Ваш приклад з <i>kunnen</i> — у коментарі!",
+    "❤️ <b>graag</b> — найкорисніше слово\n\nЛюбити щось робити:\n<i>Ik kook <b>graag</b>.</i> — Я люблю готувати.\n<i>Ik sport <b>niet graag</b>.</i>\n\nВвічливе прохання:\n<i>Ik wil <b>graag</b> een koffie.</i>\n<i>Een brood, <b>graag</b>.</i>\n\nВідповідь «із задоволенням»: <i>Graag gedaan!</i> (у відповідь на «дякую»).",
+    "⏪ <b>Минулий час: perfectum</b>\n\n<b>hebben / zijn</b> + дієприкметник (ge-…-t/d):\n<i>Ik <b>heb</b> gisteren <b>gewerkt</b>.</i>\n<i>Wij <b>hebben</b> pizza <b>gegeten</b>.</i>\n\nЗ <b>zijn</b> — рух до мети та зміна стану:\n<i>Ik <b>ben</b> naar Gent <b>gegaan</b>.</i>\n\n👉 Це рівень A1.2: у застосунку він відкривається балами або тестом.",
+    "🔢 <b>Числа: одиниці спочатку</b>\n\n<i>21 = eenentwintig</i> (один-і-двадцять)\n<i>35 = vijfendertig</i>\n<i>78 = achtenzeventig</i>\n\nІ пам'ятайте: <b>zeventig, tachtig, negentig</b> — це фламандський варіант. А <i>septante / nonante</i> — це французька в Брюсселі й Валлонії, не плутайте 😉\n\n👉 Як буде 64?"
+  ],
+  "promos": [
+    "🇧🇪 <b>lerenbe.com — нідерландська для українців у Бельгії</b>\n\n✅ курс A1.1 і A1.2 як у CVO\n✅ пояснення українською\n✅ озвучення фламандським голосом\n✅ працює без інтернету\n✅ безкоштовно\n\nПоділіться з тими, хто тільки починає 💛",
+    "🤖 <b>Praat met Peter</b>\n\nБоїтесь говорити? Потренуйтеся з AI-викладачем у безпечних сценках:\n☕ кафе · 🛒 супермаркет · 🩺 huisarts · 💊 аптека · 🏛 гемеенте · 🚆 вокзал · 🏡 сусіди\n\nПітер виправляє помилки й пояснює їх українською.",
+    "📝 <b>Toets: перевірте себе як на іспиті</b>\n\nМіні-іспити A1.1 і A1.2 у стилі CVO / inburgering: вибір відповіді, вставити слово, читання.\n70 % — склали ✅\n\n🏆 Скиньте свій результат у коментарі!",
+    "🎮 <b>Вчити граючи</b>\n\n⚡ Бліц за 60 секунд\n🧠 Memory\n✍️ Диктант\n🧩 Діалог-пазл і рольова гра\n📖 «Дієслово в історії» — як аркуш у класі\n\nЯка гра у вас улюблена?",
+    "🔥 <b>Виклик тижня</b>\n\nЗаходьте в lerenbe.com щодня цього тижня й тримайте серію 🔥. Увімкніть нагадування в ⚙ Налаштуваннях: застосунок сам нагадає у зручну годину.\n\nУ неділю пишіть у коментарях, скільки днів у вашій серії!"
+  ],
+  "facts": [
+    {
+      "e": "🗣",
+      "nl": "België heeft drie officiële talen: Nederlands, Frans en Duits. In Vlaanderen spreken de mensen Nederlands.",
+      "uk": "У Бельгії три офіційні мови: нідерландська, французька й німецька. У Фландрії люди говорять нідерландською.",
+      "words": [
+        [
+          "de taal",
+          "мова"
+        ],
+        [
+          "spreken",
+          "говорити"
+        ]
+      ]
+    },
+    {
+      "e": "🗿",
+      "nl": "Manneken Pis in Brussel is een heel klein beeld: maar ongeveer 55 centimeter. Hij heeft meer dan duizend kostuums!",
+      "uk": "Манекен Піс у Брюсселі — зовсім маленька статуя: лише близько 55 сантиметрів. А костюмів у нього понад тисячу!",
+      "words": [
+        [
+          "het beeld",
+          "статуя"
+        ],
+        [
+          "klein",
+          "маленький"
+        ]
+      ]
+    },
+    {
+      "e": "🍟",
+      "nl": "Echte Belgische frieten bak je twee keer. Daarom zijn ze buiten krokant en binnen zacht. De Belgen eten ze graag met mayonaise.",
+      "uk": "Справжню бельгійську картоплю фрі смажать двічі. Тому вона хрустка зовні й м'яка всередині. Бельгійці люблять їсти її з майонезом.",
+      "words": [
+        [
+          "bakken",
+          "смажити"
+        ],
+        [
+          "krokant",
+          "хрусткий"
+        ]
+      ]
+    },
+    {
+      "e": "⚛️",
+      "nl": "Het Atomium in Brussel is gebouwd voor de wereldtentoonstelling van 1958. Het is 102 meter hoog.",
+      "uk": "Атоміум у Брюсселі збудували для Всесвітньої виставки 1958 року. Його висота — 102 метри.",
+      "words": [
+        [
+          "hoog",
+          "високий"
+        ],
+        [
+          "bouwen",
+          "будувати"
+        ]
+      ]
+    },
+    {
+      "e": "🎷",
+      "nl": "De saxofoon is een Belgische uitvinding! Adolphe Sax uit Dinant heeft hem uitgevonden.",
+      "uk": "Саксофон — бельгійський винахід! Його придумав Адольф Сакс із міста Дінан.",
+      "words": [
+        [
+          "de uitvinding",
+          "винахід"
+        ],
+        [
+          "uitvinden",
+          "винаходити"
+        ]
+      ]
+    },
+    {
+      "e": "📚",
+      "nl": "Kuifje (Tintin) en de Smurfen komen uit België. België is een land van stripverhalen: in Brussel zie je strips op veel muren.",
+      "uk": "Тінтін і Смурфики — родом з Бельгії. Це країна коміксів: у Брюсселі комікси намальовані на багатьох стінах.",
+      "words": [
+        [
+          "het stripverhaal",
+          "комікс"
+        ],
+        [
+          "de muur",
+          "стіна"
+        ]
+      ]
+    },
+    {
+      "e": "👑",
+      "nl": "België is een koninkrijk. De koning heet Filip. Hij is koning sinds 2013.",
+      "uk": "Бельгія — королівство. Короля звати Філіп. Він король з 2013 року.",
+      "words": [
+        [
+          "de koning",
+          "король"
+        ],
+        [
+          "het koninkrijk",
+          "королівство"
+        ]
+      ]
+    },
+    {
+      "e": "🇧🇪",
+      "nl": "De nationale feestdag van België is op 21 juli. Vlaanderen viert ook zijn eigen feestdag: op 11 juli.",
+      "uk": "Національне свято Бельгії — 21 липня. Фландрія також святкує свій власний день: 11 липня.",
+      "words": [
+        [
+          "de feestdag",
+          "свято"
+        ],
+        [
+          "vieren",
+          "святкувати"
+        ]
+      ]
+    },
+    {
+      "e": "🚂",
+      "nl": "In 1835 reed de eerste trein in België, tussen Brussel en Mechelen. Het was de eerste passagierstrein op het Europese vasteland.",
+      "uk": "У 1835 році в Бельгії поїхав перший потяг — між Брюсселем і Мехеленом. Це був перший пасажирський потяг на континентальній Європі.",
+      "words": [
+        [
+          "de trein",
+          "потяг"
+        ],
+        [
+          "rijden",
+          "їхати"
+        ]
+      ]
+    },
+    {
+      "e": "🚋",
+      "nl": "De kusttram rijdt langs de hele Belgische kust: bijna 70 kilometer, van De Panne tot Knokke. Het is een van de langste tramlijnen ter wereld.",
+      "uk": "Береговий трамвай їде вздовж усього бельгійського узбережжя: майже 70 кілометрів, від Де-Панне до Кнокке. Це одна з найдовших трамвайних ліній у світі.",
+      "words": [
+        [
+          "de kust",
+          "узбережжя"
+        ],
+        [
+          "lang",
+          "довгий"
+        ]
+      ]
+    },
+    {
+      "e": "🍫",
+      "nl": "De praline is uitgevonden in Brussel, in 1912, door Jean Neuhaus. Belgische chocolade is wereldberoemd.",
+      "uk": "Праліне винайшли в Брюсселі 1912 року — це зробив Жан Нойгауз. Бельгійський шоколад відомий на весь світ.",
+      "words": [
+        [
+          "wereldberoemd",
+          "всесвітньо відомий"
+        ],
+        [
+          "de chocolade",
+          "шоколад"
+        ]
+      ]
+    },
+    {
+      "e": "🧇",
+      "nl": "In België heb je twee soorten wafels: de Brusselse wafel is licht en rechthoekig, de Luikse wafel is zoet en heeft stukjes suiker.",
+      "uk": "У Бельгії два види вафель: брюссельська — легка й прямокутна, а льєзька — солодка, зі шматочками цукру.",
+      "words": [
+        [
+          "de wafel",
+          "вафля"
+        ],
+        [
+          "zoet",
+          "солодкий"
+        ]
+      ]
+    },
+    {
+      "e": "🍪",
+      "nl": "Speculoos is een typisch Belgisch koekje met kaneel. De Belgen eten het vaak bij de koffie.",
+      "uk": "Спекулос — типове бельгійське печиво з корицею. Бельгійці часто їдять його до кави.",
+      "words": [
+        [
+          "het koekje",
+          "печиво"
+        ],
+        [
+          "de kaneel",
+          "кориця"
+        ]
+      ]
+    },
+    {
+      "e": "🎅",
+      "nl": "Belgische kinderen krijgen cadeautjes van Sinterklaas op 6 december. Ze zetten hun schoen klaar met een wortel voor zijn paard.",
+      "uk": "Бельгійські діти отримують подарунки від Синтерклааса 6 грудня. Вони заздалегідь ставлять свій черевик і кладуть моркву для його коня.",
+      "words": [
+        [
+          "het cadeautje",
+          "подаруночок"
+        ],
+        [
+          "de schoen",
+          "черевик"
+        ]
+      ]
+    },
+    {
+      "e": "🏫",
+      "nl": "In België hebben kinderen van de lagere school woensdagnamiddag vrij. Dan gaan veel kinderen naar sport of muziekles.",
+      "uk": "У Бельгії діти молодшої школи в середу після обіду не вчаться. У цей час багато дітей ходять на спорт чи музику.",
+      "words": [
+        [
+          "de lagere school",
+          "молодша школа"
+        ],
+        [
+          "vrij",
+          "вільний"
+        ]
+      ]
+    },
+    {
+      "e": "🗳",
+      "nl": "In België moet je gaan stemmen bij de federale verkiezingen. In de meeste andere landen is dat niet verplicht.",
+      "uk": "У Бельгії на федеральних виборах голосувати обов'язково. У більшості інших країн такого обов'язку немає.",
+      "words": [
+        [
+          "stemmen",
+          "голосувати"
+        ],
+        [
+          "verplicht",
+          "обов'язковий"
+        ]
+      ]
+    },
+    {
+      "e": "⏳",
+      "nl": "In 2010–2011 had België 541 dagen geen nieuwe regering. Toch werkte alles gewoon verder!",
+      "uk": "У 2010–2011 роках Бельгія 541 день жила без нового уряду. І все одно все працювало як звичайно!",
+      "words": [
+        [
+          "de regering",
+          "уряд"
+        ],
+        [
+          "gewoon",
+          "звичайно"
+        ]
+      ]
+    },
+    {
+      "e": "🏰",
+      "nl": "Het oude centrum van Brugge staat op de werelderfgoedlijst van UNESCO. Brugge heeft veel kanalen en heet soms het ‘Venetië van het Noorden’.",
+      "uk": "Старе місто Брюгге внесене до Світової спадщини ЮНЕСКО. У Брюгге багато каналів, тому його іноді називають «Північною Венецією».",
+      "words": [
+        [
+          "het kanaal",
+          "канал"
+        ],
+        [
+          "oud",
+          "старий"
+        ]
+      ]
+    },
+    {
+      "e": "💎",
+      "nl": "Antwerpen is de stad van de diamanten. Een groot deel van alle ruwe diamanten in de wereld gaat door Antwerpen.",
+      "uk": "Антверпен — місто діамантів. Велика частина всіх необроблених діамантів світу проходить через Антверпен.",
+      "words": [
+        [
+          "de diamant",
+          "діамант"
+        ],
+        [
+          "de wereld",
+          "світ"
+        ]
+      ]
+    },
+    {
+      "e": "🎉",
+      "nl": "De Gentse Feesten duren tien dagen in juli. Het is een van de grootste stadsfeesten van Europa, met gratis muziek op straat.",
+      "uk": "Гентські свята тривають десять днів у липні. Це одне з найбільших міських свят Європи, з безкоштовною музикою просто на вулицях.",
+      "words": [
+        [
+          "duren",
+          "тривати"
+        ],
+        [
+          "gratis",
+          "безкоштовно"
+        ]
+      ]
+    },
+    {
+      "e": "🎧",
+      "nl": "Tomorrowland in Boom is een van de bekendste muziekfestivals ter wereld. Mensen uit meer dan honderd landen komen ernaartoe.",
+      "uk": "Tomorrowland у місті Бом — один із найвідоміших музичних фестивалів світу. Туди приїжджають люди з понад ста країн.",
+      "words": [
+        [
+          "bekend",
+          "відомий"
+        ],
+        [
+          "het land",
+          "країна"
+        ]
+      ]
+    },
+    {
+      "e": "🚴",
+      "nl": "Fietsen is heel populair in Vlaanderen. Eddy Merckx won vijf keer de Ronde van Frankrijk en is een Belgische held.",
+      "uk": "Велоспорт дуже популярний у Фландрії. Едді Меркс п'ять разів вигравав «Тур де Франс» і вважається бельгійським героєм.",
+      "words": [
+        [
+          "fietsen",
+          "їздити на велосипеді"
+        ],
+        [
+          "winnen",
+          "вигравати"
+        ]
+      ]
+    },
+    {
+      "e": "⛰",
+      "nl": "Het hoogste punt van België is Signal de Botrange in de Ardennen: 694 meter. Dat is niet zo hoog, maar het is er vaak koud en er valt sneeuw.",
+      "uk": "Найвища точка Бельгії — Сіньяль-де-Ботранж в Арденнах: 694 метри. Це не так уже й високо, але там часто холодно й падає сніг.",
+      "words": [
+        [
+          "het hoogste punt",
+          "найвища точка"
+        ],
+        [
+          "de sneeuw",
+          "сніг"
+        ]
+      ]
+    },
+    {
+      "e": "🌊",
+      "nl": "De Belgische kust is maar ongeveer 67 kilometer lang. Je kunt de hele kust op één dag met de fiets doen!",
+      "uk": "Бельгійське узбережжя має лише близько 67 кілометрів. Усе узбережжя можна проїхати на велосипеді за один день!",
+      "words": [
+        [
+          "de fiets",
+          "велосипед"
+        ],
+        [
+          "de dag",
+          "день"
+        ]
+      ]
+    },
+    {
+      "e": "🗺",
+      "nl": "België is een klein land: ongeveer 30.000 vierkante kilometer. Er wonen bijna 12 miljoen mensen. Oekraïne is twintig keer groter!",
+      "uk": "Бельгія — невелика країна: близько 30 000 квадратних кілометрів. Тут живе майже 12 мільйонів людей. Україна у двадцять разів більша!",
+      "words": [
+        [
+          "wonen",
+          "жити"
+        ],
+        [
+          "groter",
+          "більший"
+        ]
+      ]
+    },
+    {
+      "e": "🇩🇪",
+      "nl": "In het oosten van België wonen ongeveer 80.000 mensen die Duits spreken. Ze hebben hun eigen parlement in Eupen.",
+      "uk": "На сході Бельгії живе близько 80 000 людей, які говорять німецькою. У них навіть є власний парламент в Ойпені.",
+      "words": [
+        [
+          "het oosten",
+          "схід"
+        ],
+        [
+          "eigen",
+          "власний"
+        ]
+      ]
+    },
+    {
+      "e": "🏙",
+      "nl": "Brussel is officieel tweetalig: Frans en Nederlands. Daarom staan straatnamen er in twee talen.",
+      "uk": "Брюссель офіційно двомовний: французька й нідерландська. Тому назви вулиць там написані двома мовами.",
+      "words": [
+        [
+          "tweetalig",
+          "двомовний"
+        ],
+        [
+          "de straatnaam",
+          "назва вулиці"
+        ]
+      ]
+    },
+    {
+      "e": "🍺",
+      "nl": "De Belgische biercultuur staat sinds 2016 op de UNESCO-lijst van immaterieel erfgoed. In België zijn er meer dan duizend soorten bier.",
+      "uk": "З 2016 року бельгійська пивна культура в списку нематеріальної спадщини ЮНЕСКО. У Бельгії понад тисячу сортів пива.",
+      "words": [
+        [
+          "de soort",
+          "вид, сорт"
+        ],
+        [
+          "het erfgoed",
+          "спадщина"
+        ]
+      ]
+    },
+    {
+      "e": "🪙",
+      "nl": "Op de Belgische euromunten staat koning Filip. Elk euroland heeft zijn eigen kant op de munten.",
+      "uk": "На бельгійських євромонетах зображений король Філіп. Кожна країна єврозони має свій власний бік монети.",
+      "words": [
+        [
+          "de munt",
+          "монета"
+        ],
+        [
+          "elk",
+          "кожен"
+        ]
+      ]
+    },
+    {
+      "e": "🏛",
+      "nl": "Brussel is de hoofdstad van België, maar ook een belangrijke stad voor Europa: de Europese Commissie en het Europees Parlement zitten er.",
+      "uk": "Брюссель — столиця Бельгії, а ще важливе місто для Європи: там розташовані Європейська комісія та Європейський парламент.",
+      "words": [
+        [
+          "de hoofdstad",
+          "столиця"
+        ],
+        [
+          "belangrijk",
+          "важливий"
+        ]
+      ]
+    }
+  ]
+}

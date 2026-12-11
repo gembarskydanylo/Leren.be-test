@@ -1,0 +1,415 @@
+{
+ "version": 1,
+ "about": "TEST-051 image catalog: one entry per meaning (concept id), reused by every course (nl / en / fr) that teaches that meaning. Files: img/catalog/<id>-<360|720>.<avif|webp>, 4:3, built by tools/images/build.cjs.",
+ "rules": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "widths": [
+   360,
+   720
+  ],
+  "aspect": "4:3",
+  "licenses": [
+   "project-owned",
+   "CC0",
+   "CC BY 4.0",
+   "CC BY-SA 4.0",
+   "Pexels License",
+   "Unsplash License"
+  ],
+  "provenance": "every file records author, license, origin (URL or generator script) and date; a photo also records the source page URL and the license URL",
+  "quiz": "hide = the picture is shown when the word is taught and in the answer feedback, never in a listening or translation question (it would give the answer away)",
+  "loading": "per lesson: a lesson preloads only its own concepts; nothing from the catalog is in the first-screen bundle or the Service Worker install list"
+ },
+ "concepts": [
+  {
+   "id": "greeting.hello",
+   "words": {
+    "nl": [
+     "phr_1"
+    ]
+   },
+   "status": "ready",
+   "kind": "illustration",
+   "source": {
+    "author": "LerenBe (original illustration, TEST-051)",
+    "license": "project-owned",
+    "origin": "drawn as SVG in tools/images/greeting-scenes.cjs",
+    "created": "2026-12-07",
+    "file": "img/catalog/src/greeting.hello.bg.svg",
+    "overlay": {
+     "file": "img/lexi/states/greeting.webp",
+     "x": 300,
+     "y": 200,
+     "h": 300
+    },
+    "overlayOrigin": "img/lexi/lexi-emotions.webp (the project's Lexi character art), pose \"greeting\""
+   },
+   "alt": {
+    "uk": "Lexi махає лапою біля відчинених дверей",
+    "en": "Lexi waves by an open front door",
+    "fr": "Lexi fait signe près d’une porte ouverte",
+    "ar": "ليكسي يلوّح قرب باب مفتوح"
+   },
+   "quiz": "hide"
+  },
+  {
+   "id": "time.morning",
+   "words": {
+    "nl": [
+     "phr_2"
+    ]
+   },
+   "status": "ready",
+   "kind": "illustration",
+   "source": {
+    "author": "LerenBe (original illustration, TEST-051)",
+    "license": "project-owned",
+    "origin": "drawn as SVG in tools/images/greeting-scenes.cjs",
+    "created": "2026-12-07",
+    "file": "img/catalog/src/time.morning.svg"
+   },
+   "alt": {
+    "uk": "Схід сонця над будинками, чашка кави на підвіконні",
+    "en": "Sunrise over the houses, a cup of coffee on the window sill",
+    "fr": "Lever du soleil sur les maisons, une tasse de café sur le rebord",
+    "ar": "شروق الشمس فوق البيوت وفنجان قهوة على حافة النافذة"
+   },
+   "quiz": "hide"
+  },
+  {
+   "id": "time.afternoon",
+   "words": {
+    "nl": [
+     "phr_3"
+    ]
+   },
+   "status": "ready",
+   "kind": "illustration",
+   "source": {
+    "author": "LerenBe (original illustration, TEST-051)",
+    "license": "project-owned",
+    "origin": "drawn as SVG in tools/images/greeting-scenes.cjs",
+    "created": "2026-12-07",
+    "file": "img/catalog/src/time.afternoon.svg"
+   },
+   "alt": {
+    "uk": "Площа з кафе під високим денним сонцем",
+    "en": "A square with cafés under the high midday sun",
+    "fr": "Une place avec des cafés sous le soleil de midi",
+    "ar": "ساحة فيها مقاهٍ تحت شمس الظهيرة"
+   },
+   "quiz": "hide"
+  },
+  {
+   "id": "time.evening",
+   "words": {
+    "nl": [
+     "phr_4"
+    ]
+   },
+   "status": "ready",
+   "kind": "illustration",
+   "source": {
+    "author": "LerenBe (original illustration, TEST-051)",
+    "license": "project-owned",
+    "origin": "drawn as SVG in tools/images/greeting-scenes.cjs",
+    "created": "2026-12-07",
+    "file": "img/catalog/src/time.evening.svg"
+   },
+   "alt": {
+    "uk": "Сутінки, ліхтарі й світло у вікнах",
+    "en": "Dusk, street lamps and lit windows",
+    "fr": "Crépuscule, réverbères et fenêtres éclairées",
+    "ar": "الغسق ومصابيح الشارع ونوافذ مضاءة"
+   },
+   "quiz": "hide"
+  },
+  {
+   "id": "time.night",
+   "words": {
+    "nl": [
+     "phr_5"
+    ]
+   },
+   "status": "ready",
+   "kind": "illustration",
+   "source": {
+    "author": "LerenBe (original illustration, TEST-051)",
+    "license": "project-owned",
+    "origin": "drawn as SVG in tools/images/greeting-scenes.cjs",
+    "created": "2026-12-07",
+    "file": "img/catalog/src/time.night.svg"
+   },
+   "alt": {
+    "uk": "Місяць і зорі над сонним містом за вікном",
+    "en": "Moon and stars over a sleeping town, seen through a window",
+    "fr": "Lune et étoiles sur une ville endormie, vue par la fenêtre",
+    "ar": "القمر والنجوم فوق مدينة نائمة من خلف النافذة"
+   },
+   "quiz": "hide"
+  },
+  {
+   "id": "greeting.goodbye",
+   "words": {
+    "nl": [
+     "phr_6"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person waving goodbye at a door or a tram stop",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "polite.thanks",
+   "words": {
+    "nl": [
+     "phr_7"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A shop assistant handing a bag, the customer smiling in thanks",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "polite.please",
+   "words": {
+    "nl": [
+     "phr_8"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "Handing a cup across a table, palm open (offering)",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "polite.you_are_welcome",
+   "words": {
+    "nl": [
+     "phr_9"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A smiling person after helping with a door",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "apology.sorry",
+   "words": {
+    "nl": [
+     "phr_10"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "Someone bumping a shoulder in a busy street, apologetic gesture",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "apology.excuse_me",
+   "words": {
+    "nl": [
+     "phr_11"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person raising a hand to get attention at a counter",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "answer.yes",
+   "words": {
+    "nl": [
+     "phr_12"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person nodding with a thumbs up",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "answer.no",
+   "words": {
+    "nl": [
+     "phr_13"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person shaking the head, hand raised to decline",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "greeting.welcome",
+   "words": {
+    "nl": [
+     "phr_14"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "An open door with a doormat, a host gesturing to come in",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "help.dont_understand",
+   "words": {
+    "nl": [
+     "phr_15"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A puzzled person looking at a letter or a sign",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "help.repeat",
+   "words": {
+    "nl": [
+     "phr_16"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person leaning in, cupping an ear at a counter",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "meet.nice_to_meet",
+   "words": {
+    "nl": [
+     "phr_17"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "Two people shaking hands",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "smalltalk.how_are_you",
+   "words": {
+    "nl": [
+     "phr_18"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "Two neighbours talking at a doorstep",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "smalltalk.fine_thanks",
+   "words": {
+    "nl": [
+     "phr_19"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A smiling person giving a thumbs up in conversation",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "greeting.see_you_tomorrow",
+   "words": {
+    "nl": [
+     "phr_20"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "Colleagues leaving an office, a calendar with tomorrow marked",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "reply.no_problem",
+   "words": {
+    "nl": [
+     "phr_21"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A relaxed person with an OK hand sign",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "request.may_i",
+   "words": {
+    "nl": [
+     "phr_22"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person pointing at a free chair, asking",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "help.dont_know",
+   "words": {
+    "nl": [
+     "phr_23"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person shrugging",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "language.speak_english",
+   "words": {
+    "nl": [
+     "phr_24"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A tourist with a map asking a local",
+   "source": null,
+   "quiz": "hide"
+  },
+  {
+   "id": "request.one_moment",
+   "words": {
+    "nl": [
+     "phr_25"
+    ]
+   },
+   "status": "needed",
+   "kind": "photo",
+   "brief": "A person on the phone raising a finger: wait a moment",
+   "source": null,
+   "quiz": "hide"
+  }
+ ]
+}

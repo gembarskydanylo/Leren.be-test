@@ -1,0 +1,44 @@
+/* TEST-057A · notebook, plan card and practice runner. Uses the app's Oranje Pop tokens (ink, surface, line, oranje). */
+.sm-plan{margin:16px 0 0;padding:16px;border:1px solid var(--line,#e5e1da);border-radius:var(--r-lg,18px);background:var(--surface,#fff);color:var(--ink,#20243a)}
+.sm-plan-title{font:800 1.15rem/1.2 var(--font-body,Nunito,sans-serif);margin:0}
+.sm-plan{padding:0}
+.sm-plan-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:48px;cursor:pointer;list-style:none}
+.sm-plan-sum::-webkit-details-marker{display:none}
+.sm-plan-sum::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:4px}
+.sm-plan-d[open]>.sm-plan-sum::after{transform:rotate(-135deg)}
+.sm-plan-n{margin-inline-start:auto;font-size:.86rem;font-weight:700;color:var(--ink-2,#5b5f73);white-space:nowrap}
+.sm-plan-body{padding:0 16px 16px}
+.sm-sec{padding:10px 0;border-top:1px solid var(--line,#e5e1da)}
+.sm-sec:first-of-type{border-top:0}
+.sm-sec h3{font-size:.98rem;margin:0 0 6px}
+.sm-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.sm-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--oranje-soft,#fff1e6);color:var(--ink,#20243a);font-weight:700;font-size:.9rem;border:0;min-height:32px}
+button.sm-chip{cursor:pointer;margin:0 6px 6px 0}
+.sm-go{min-height:44px}
+.sm-note{color:var(--ink-2,#5b5f73);font-size:.86rem;margin:8px 0 0}
+.sm-nb .sm-work{margin:4px 0 10px;min-height:44px}
+.sm-list{display:grid;gap:6px}
+.sm-item{border:1px solid var(--line,#e5e1da);border-radius:var(--r-md,12px);background:var(--surface,#fff)}
+.sm-item>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;min-height:44px;overflow-wrap:anywhere}
+.sm-n{flex:none;font-size:.8rem;color:var(--ink-2,#5b5f73)}
+.sm-body{padding:0 12px 12px}
+.sm-body p{margin:4px 0;overflow-wrap:anywhere}
+.sm-k{font-weight:800;color:var(--ink-2,#5b5f73)}
+.sm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sm-acts .btn{min-height:40px}
+.sm-keep{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.9rem}
+.sm-keep input{width:20px;height:20px;flex:none;margin-top:1px}
+.sm-run{padding:12px 0}
+.sm-run-title{margin:0 0 6px;font-size:1rem}
+.sm-step{font-size:.8rem;color:var(--ink-2,#5b5f73);margin:0}
+.sm-prompt{font-size:1.15rem;font-weight:800;margin:4px 0 10px;overflow-wrap:anywhere}
+.sm-opts{display:grid;gap:8px}
+.sm-opt{min-height:48px;text-align:start}
+.sm-opt.correct{outline:3px solid var(--ok-deep,#1f7a4d)}
+.sm-opt.incorrect{outline:3px solid #c2410c}
+.sm-fb{margin:10px 0;overflow-wrap:anywhere}
+.sm-next{margin-top:4px;min-height:44px}
+.sm-score{font-size:1.1rem;font-weight:800}
+.sm-rule{padding:10px 12px;border-radius:var(--r-md,12px);background:var(--surface-2,#faf7f2);margin:8px 0}
+.sm-rule p{margin:2px 0}
+.sm-ex{font-style:italic}

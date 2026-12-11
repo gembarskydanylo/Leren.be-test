@@ -1,0 +1,102 @@
+rules_version = '2';
+// PROPOSED RULES (LerenBe 281, A-11) — a copy of firestore.rules with one change in match /users/{uid}.
+// This file is NOT deployed: tools/deploy-firestore-rules.cjs and the workflow read only the root firestore.rules.
+// Rollout (only with the owner's separate consent): docs/privacy/A11-REWRITE-PROTECTION.md.
+// Leren.be — "subs" (daily reminder subscriptions) and "users" (optional accounts).
+// The app may create/replace/delete its own document; nobody can read the list from the app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reminder subscriptions. Each one belongs to the anonymous Firebase user of the device that made it (field uid).
+    // Only that user can change or delete it; documents made before 25.10.2026 have no uid and can be claimed once
+    // by the device that knows their ID (a hash of the push address). Push addresses must belong to a real push
+    // service, and lastSent is written only by the reminder server (it uses a service account, not these rules).
+    match /subs/{id} {
+      function signedIn() { return request.auth != null; }
+      function mine() { return resource.data.get('uid', null) == request.auth.uid; }
+      function unclaimed() { return !('uid' in resource.data); }
+      function valid() {
+        let d = request.resource.data;
+        return id.size() == 64
+          && d.keys().hasOnly(['endpoint','p256dh','auth','hour','tz','lang','streak','lastActive','lastSent','uid'])
+          && d.uid == request.auth.uid
+          && d.endpoint is string && d.endpoint.size() < 700
+          && d.endpoint.matches('https://(fcm[.]googleapis[.]com|updates[.]push[.]services[.]mozilla[.]com|web[.]push[.]apple[.]com|[a-z0-9.-]+[.]notify[.]windows[.]com)/.+')
+          && d.p256dh is string && d.p256dh.size() < 200
+          && d.auth is string && d.auth.size() < 100
+          && d.hour is int && d.hour >= 0 && d.hour <= 23
+          && d.tz is string && d.tz.size() < 60
+          && d.lang in ['uk','en','fr','ar']
+          && d.streak is int && d.streak >= 0 && d.streak < 10000
+          && d.lastActive is string && d.lastActive.size() <= 10;
+      }
+      allow read: if false;
+      allow create: if signedIn() && valid() && !('lastSent' in request.resource.data);
+      allow update: if signedIn() && (mine() || unclaimed()) && valid()
+        && request.resource.data.get('lastSent', null) == resource.data.get('lastSent', null);
+      allow delete: if signedIn() && (mine() || unclaimed());
+    }
+    // Optional accounts: each signed-in user can read and write only their own document.
+    match /users/{uid} {
+      // PROPOSED in LerenBe 281 (A-11, audit 279) — not deployed. The learner's name stays on the device (privacy.html).
+      // The 264 code, still cached on some devices or open in an old tab, treats leren_learner_name as progress and
+      // writes it into blob again after it was removed; this refuses such a write whatever app version sends it.
+      // Only a top-level key of the stored JSON object is matched: inside a stored value the quotes are escaped (\"),
+      // so the same text in a value never matches. leren_today_v1 (also kept on the device since 278) is still allowed:
+      // it holds no personal data, and refusing it would stop sync on every 264 device that once ran 275.
+      function noLearnerName() {
+        return !request.resource.data.blob.matches('(?s).*[{,]\\s*"leren_learner_name"\\s*:.*');
+      }
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['blob','updated','v'])
+        && request.resource.data.blob is string && request.resource.data.blob.size() < 900000
+        && request.resource.data.updated is int
+        && noLearnerName();
+    }
+    // Reviews need no email. A visitor may keep one pending review per Firebase identity.
+    // Only the verified site owner can move a review into the public collection.
+    function reviewOwner() {
+      return request.auth != null
+        && request.auth.token.get('email', null) == 'gembarsky.d@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+    function reviewFields() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() >= 2 && d.name.size() <= 50
+        && d.text is string && d.text.size() >= 20 && d.text.size() <= 600
+        && d.rating is int && d.rating >= 1 && d.rating <= 5
+        && d.locale in ['uk', 'en', 'fr', 'ar']
+        && d.createdAt is timestamp
+        // No swearing: same stems as STRONG in reviews.js, at the start of a word. (?s): a review may span
+        // several lines; (?i): any letter case (lower() in rules does not lower-case Cyrillic).
+        && !d.name.matches('(?si)(|.*[^a-zа-яёіїєґ])(хуй|хуя|хує|хуї|хуе|нахуй|нахуя|похуй|похуя|ніхуя|нихуя|охуе|охуї|пизд|розпизд|спизд|запизд|напизд|впизд|підпизд|бляд|блять|їбан|їбат|їбал|заїба|йобан|ебан|ебат|ебал|заеба|наеба|уеба|проеба|виеба|выеба|єбан|єбат|єбал|заєба|мудак|мудил|підор|підар|пидор|пидар|гандон|залуп|шлюх|курв|fuck|motherf|shit|cunt|asshole|klootzak|godverdomme|putain|connard|salope|encul).*')
+        && !d.text.matches('(?si)(|.*[^a-zа-яёіїєґ])(хуй|хуя|хує|хуї|хуе|нахуй|нахуя|похуй|похуя|ніхуя|нихуя|охуе|охуї|пизд|розпизд|спизд|запизд|напизд|впизд|підпизд|бляд|блять|їбан|їбат|їбал|заїба|йобан|ебан|ебат|ебал|заеба|наеба|уеба|проеба|виеба|выеба|єбан|єбат|єбал|заєба|мудак|мудил|підор|підар|пидор|пидар|гандон|залуп|шлюх|курв|fuck|motherf|shit|cunt|asshole|klootzak|godverdomme|putain|connard|salope|encul).*');
+    }
+    match /reviews_pending/{uid} {
+      allow get: if reviewOwner() || (request.auth != null && request.auth.uid == uid);
+      allow list: if reviewOwner();
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['name','text','rating','locale','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','text','rating','locale','createdAt'])
+        && reviewFields() && request.resource.data.createdAt == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','text','rating','locale','createdAt'])
+        && reviewFields() && request.resource.data.createdAt == request.time;
+      allow delete: if reviewOwner();
+    }
+    match /reviews_public/{uid} {
+      allow get, list: if true;
+      allow create, update: if reviewOwner()
+        && request.resource.data.keys().hasAll(['name','text','rating','locale','createdAt','approvedAt'])
+        && request.resource.data.keys().hasOnly(['name','text','rating','locale','createdAt','approvedAt'])
+        && reviewFields() && request.resource.data.approvedAt == request.time
+        && get(/databases/$(database)/documents/reviews_pending/$(uid)).data.name == request.resource.data.name
+        && get(/databases/$(database)/documents/reviews_pending/$(uid)).data.text == request.resource.data.text
+        && get(/databases/$(database)/documents/reviews_pending/$(uid)).data.rating == request.resource.data.rating
+        && get(/databases/$(database)/documents/reviews_pending/$(uid)).data.locale == request.resource.data.locale
+        && get(/databases/$(database)/documents/reviews_pending/$(uid)).data.createdAt == request.resource.data.createdAt;
+      allow delete: if reviewOwner();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
