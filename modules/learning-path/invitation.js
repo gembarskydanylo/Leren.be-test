@@ -77,7 +77,7 @@
    if(shown||opened||!config.eligible?.()||!config.boundary?.())return;
    const level=config.level?.(),plan=pick(plans[level]||plans['A1.1']),name=pick(names),choices=answers.map(group=>{const i=Math.floor(Math.random()*group.nl.length);return {kind:group.kind,nl:group.nl[i],uk:group.uk[i],en:group.en[i],fr:group.fr[i],ar:group.ar[i],replyText:pick(group.reply),replyTranslation:''}});
    choices.forEach(choice=>{const group=answers.find(x=>x.kind===choice.kind),i=group.reply.indexOf(choice.replyText);choice.replyTranslation=(group['reply'+language().toUpperCase()]||group.replyUk)[i]});
-   scenario={name,plan,choices:choices.sort(()=>Math.random()-.5)};shown=true;opened=true;returnFocus=document.activeElement;save();render();
+   scenario={name,plan,choices:(b=>{for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b})(choices.slice())} /* TEST-057A: unbiased order */;shown=true;opened=true;returnFocus=document.activeElement;save();render();
   }
   function tick(){
    const now=Date.now(),delta=Math.max(0,Math.min(now-last,5000));last=now;

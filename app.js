@@ -1402,6 +1402,10 @@ const artOf=it=>tab!=="dehet"?"":targetLang==="nl"?(it.art_nl||""):targetLang===
 const shown=it=>(artOf(it)?artOf(it)+" ":"")+labelFor(it);
 
 function stateFor(id){if(!store[id])store[id]={seen:0,correct:0,wrong:0,streak:0,due:0,known:false};if(typeof store[id].streak!=="number")store[id].streak=0;return store[id]}
+// TEST-057A Smart Engine 2.0 (modules/smart/engine.js): the old schedule runs first; the engine records the answer time,
+// hints, lapses and long recalls on the same card state and can only bring the next review EARLIER. No XP here.
+function srsUpdate(s,ok,id){const prevT=+s.t||0,prevStreak=+s.streak||0;LerenSRS.update(s,ok);const S=globalThis.LerenSmart;if(!S||id==null)return s;
+ try{const now=Date.now(),ms=S.elapsed(id,now),h=S.takeHint(id);S.observe(s,{ok,ms,hint:h,prevT,prevStreak,now});S.adjust(s,{ok,ms,hint:h,typicalMs:S.typicalMs(store),now})}catch(e){}return s}
 // One card can sit in two topics (book words refer to existing cards): count it once.
 const allItems=()=>{const seen=new Set();return Object.values(DATA).flatMap(d=>d.items||[]).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id))};
 // Words of one course (its topics); a word card belongs to the course of its topic.
@@ -2288,7 +2292,7 @@ function nextQuestion(){
  if(isVh()){vhNext();return}
  if(isSep()){sepNext();return}
  if(mode==="build"){nextBuild();return}
- locked=false;item=deck.pop();q++;sessionIds.push(item.id);
+ locked=false;item=deck.pop();q++;sessionIds.push(item.id);globalThis.LerenSmart?.shown(item.id);
  const u=getUI();
  $("prog").textContent=u.lessonProgress+" "+q+" / "+roundTotal;
  $("rnd").textContent=u.round+" "+round+" · "+u.modes[mode];
@@ -2342,7 +2346,9 @@ function nextQuestion(){
 }
 
 // Book words (modules/book-words): «Belgian word · standard Dutch: …» under the meaning (Dutch course only).
-function wordNote(fb){const t=targetLang==="nl"&&window.LerenBookWords?LerenBookWords.note(item,uiLang):"";if(!t)return;const p=el("p","word-note",t);fb.appendChild(p)}
+function wordNote(fb){const t=targetLang==="nl"&&window.LerenBookWords?LerenBookWords.note(item,uiLang):"";if(t)fb.appendChild(el("p","word-note",t));
+ // TEST-057A: Belgian Dutch register and usage note (modules/smart/rules.js).
+ const be=targetLang==="nl"&&window.LerenSmartRules?LerenSmartRules.belgian(item&&item.nl,uiLang):"";if(be)fb.appendChild(el("p","word-note be-note",be))}
 // Study: speak the new word immediately after rendering it.
 function studyNext(){
  try{if(LerenAudio.state.status!=="idle"){++speechToken;LerenAudio.stop()}const s=window.speechSynthesis;if(s&&(s.speaking||s.pending)){++speechToken;s.cancel();updateSpeechState(false)}}catch(e){}
@@ -2375,8 +2381,8 @@ function showAfterAnswer(){document.querySelectorAll("#card [data-after-answer]"
 function answer(ok,btn){
  if(locked)return;locked=true;showAfterAnswer();
  const u=getUI(),s=stateFor(item.id);s.seen++;let gain=0;skillLog(mode==="audio"?"luisteren":"lezen",ok);
- if(ok){gain=xpForCorrect(s);right++;roundPoints+=gain;addXP(gain);LerenSRS.update(s,true)}
- else LerenSRS.update(s,false);
+ if(ok){gain=xpForCorrect(s);right++;roundPoints+=gain;addXP(gain);srsUpdate(s,true,item.id)}
+ else{srsUpdate(s,false,item.id);logMistake(shown(item),meaningFor(item),{id:item.id,src:mode==="audio"?"listen":"quiz",ex:item.ex_nl,chosen:btn&&btn.textContent})}
  saveStore();updateStats();
  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.ok==="1")b.classList.add("correct")});
  if(!ok)btn.classList.add("incorrect");
@@ -2529,7 +2535,7 @@ function klVerbQuestion(it){
  return {prompt:"ik "+it.stem+" → "+subj+" ___",subj,ok:it.nl,bad};
 }
 function klNext(){
- locked=false;item=deck.pop();q++;sessionIds.push(item.id);
+ locked=false;item=deck.pop();q++;sessionIds.push(item.id);globalThis.LerenSmart?.shown(item.id);
  klQ=klLevel===3?klVerbQuestion(item):null;
  if(klQ)klQ.opts=shuffle([{l:klQ.ok,ok:true},{l:klQ.bad,ok:false}]);
  klRender();
@@ -2577,8 +2583,8 @@ function klRender(){
 function klAnswer(ok,btn){
  if(locked)return;locked=true;
  const u=getUI(),k=klU(),s=stateFor(item.id);s.seen++;slipLog("klinkers",ok);
- if(ok){const g=xpForCorrect(s);right++;roundPoints+=g;addXP(g);LerenSRS.update(s,true)}
- else LerenSRS.update(s,false);
+ if(ok){const g=xpForCorrect(s);right++;roundPoints+=g;addXP(g);srsUpdate(s,true,item.id)}
+ else srsUpdate(s,false,item.id);
  saveStore();updateStats();
  if(klLevel<3)klBoard[item.kind].push({w:item.nl,ok});
  klRender();
@@ -2734,7 +2740,7 @@ function vhRenderStudy(){
  const tr=el("p","vh-trline","");tr.id="vhTr";card.appendChild(tr);
 }
 function vhNext(){
- locked=false;item=deck.pop();q++;sessionIds.push(item.id);
+ locked=false;item=deck.pop();q++;sessionIds.push(item.id);globalThis.LerenSmart?.shown(item.id);
  item.opts=shuffle([{l:item.g.ok,ok:true},...item.g.bad.slice(0,3).map(l=>({l,ok:false}))]);
  vhRender();
  if(mode==="audio")autoSay(item.g.v);
@@ -2760,8 +2766,8 @@ function vhRender(){
 function vhAnswer(ok,btn){
  if(locked)return;locked=true;
  const u=getUI(),g=item.g,s=stateFor(item.id);s.seen++;slipLog("werkwoorden",ok);
- if(ok){const x=xpForCorrect(s);right++;roundPoints+=x;addXP(x);LerenSRS.update(s,true)}
- else LerenSRS.update(s,false);
+ if(ok){const x=xpForCorrect(s);right++;roundPoints+=x;addXP(x);srsUpdate(s,true,item.id)}
+ else srsUpdate(s,false,item.id);
  saveStore();updateStats();
  const chosen=btn.textContent;vhAns[g.n]={w:chosen,ok};
  vhRender();
@@ -2800,7 +2806,7 @@ const sepU=()=>SEP_UI[uiLang]||SEP_UI.uk;
 const isSep=()=>tab==="separable"&&targetLang==="nl"&&["quiz","audio","review"].includes(mode);
 const sepFill=d=>{const [a,b,c]=d.s.split("___");return a+d.v+b+d.p+c};
 function sepNext(){
- locked=false;item=deck.pop();q++;sessionIds.push(item.id);
+ locked=false;item=deck.pop();q++;sessionIds.push(item.id);globalThis.LerenSmart?.shown(item.id);
  const d=SEP[item.id];if(!d){nextQuestion();return}
  const n=sepU().none;
  item.sep=d;
@@ -2838,8 +2844,8 @@ function sepRender(){
 function sepAnswer(ok,btn){
  if(locked)return;locked=true;
  const u=getUI(),d=item.sep,s=stateFor(item.id);s.seen++;slipLog("scheidbaar",ok);
- if(ok){const x=xpForCorrect(s);right++;roundPoints+=x;addXP(x);LerenSRS.update(s,true)}
- else LerenSRS.update(s,false);
+ if(ok){const x=xpForCorrect(s);right++;roundPoints+=x;addXP(x);srsUpdate(s,true,item.id)}
+ else srsUpdate(s,false,item.id);
  saveStore();updateStats();
  const idx=[...btn.parentNode.children].indexOf(btn);
  sepRender();
@@ -4546,6 +4552,11 @@ Object.assign(G_UI.uk,{om:"Omdat-катапульта",omS:"Куди летит�
 Object.assign(G_UI.en,{om:"Omdat catapult",omS:"Where does the verb go after omdat and want?"});
 Object.assign(G_UI.fr,{om:"Catapulte omdat",omS:"Où va le verbe après omdat et want ?"});
 Object.assign(G_UI.ar,{om:"منجنيق omdat",omS:"أين يذهب الفعل بعد omdat و want؟"});
+// TEST-057A: Blitz learning mode without the clock (20 words, a wrong answer shows the right one; mistakes go to the notebook).
+Object.assign(G_UI.uk,{blCalm:"🐢 Без таймера",blCalmOn:"Навчальний режим: без поспіху",blLeft:n=>"Залишилось слів: "+n});
+Object.assign(G_UI.en,{blCalm:"🐢 No timer",blCalmOn:"Learning mode: no rush",blLeft:n=>n+" words left"});
+Object.assign(G_UI.fr,{blCalm:"🐢 Sans minuteur",blCalmOn:"Mode apprentissage : sans se presser",blLeft:n=>"Mots restants : "+n});
+Object.assign(G_UI.ar,{blCalm:"🐢 بدون مؤقت",blCalmOn:"وضع التعلّم: بلا عجلة",blLeft:n=>"الكلمات المتبقية: "+n});
 const gU=()=>{const o=G_UI[uiLang]||G_UI.uk;return {...o,storyS:cx(o.storyS),ai:cx(o.ai),aiS:cx(o.aiS),ask:cx(o.ask),askS:cx(o.askS)}};
 const gTr=o=>o[uiLang]||o.en||o.uk||"";
 
@@ -5374,28 +5385,35 @@ function gPool(){
 }
 
 // --- 4. blitz 60 s ---
-function blStart(){
- const pool=gPool();gState={pool,score:0,left:60,cur:null,end:false};blNext();
+function blStart(calm){calm=calm===true;
+ const pool=gPool();gState={pool,score:0,left:60,cur:null,end:false,calm:!!calm,todo:calm?20:0,bad:new Set()};blNext();
+ if(calm)return;
  gTimer=setInterval(()=>{const s=gState;if(!s||s.end)return;s.left--;const t=$("gTime");if(t)t.textContent=s.left+"s";gBar(s.left/60);if(s.left<=0)blEnd()},1000);
 }
 function blNext(){
- const s=gState,g=gU();s.cur=s.pool[Math.floor(Math.random()*s.pool.length)];
+ const s=gState,g=gU();if(s.calm&&s.todo<=0)return blEnd();s.cur=s.pool[Math.floor(Math.random()*s.pool.length)];
  // Different cards can share a translation: the four answer texts must all be different.
  const right=meaningFor(s.cur);
  const shape=v=>{const x=String(v).trim(),n=x.split(/\s+/).length;return /[.?!]$/.test(x)||n>3?"s":n>1?"p":"w"},want=shape(right);
  const others=shuffle(s.pool.filter(x=>meaningFor(x)!==right)).map(meaningFor);
  const wrong=[...new Set([...others.filter(v=>shape(v)===want),...others.filter(v=>shape(v)!=="s"||want==="s"),...others])].slice(0,3);
- const card=gHead(g.bl,"",true);$("rnd").textContent=g.score+": "+s.score;gBar(s.left/60);
- const top=el("div","g-blitz");top.append(el("span","g-time",""),el("strong","g-score","⭐ "+s.score));top.firstChild.id="gTime";top.firstChild.textContent=s.left+"s";card.appendChild(top);
- const w=el("h2","g-word",shown(s.cur));tgt(w);card.appendChild(w);
- const opts=el("div","opts");shuffle([right,...wrong]).forEach(t=>{const b=el("button","opt",t);b.type="button";b.onclick=()=>{if(s.end)return;if(t===right){s.score++;blNext()}else{b.classList.add("incorrect");b.disabled=true;s.left=Math.max(0,s.left-2)}};opts.appendChild(b)});card.appendChild(opts);
+ const card=gHead(g.bl,"",true);$("rnd").textContent=g.score+": "+s.score;gBar(s.calm?1-s.todo/20:s.left/60);
+ const top=el("div","g-blitz");top.append(el("span","g-time",""),el("strong","g-score","⭐ "+s.score));top.firstChild.id="gTime";top.firstChild.textContent=s.calm?g.blLeft(s.todo):s.left+"s";card.appendChild(top);
+ if(!s.calm&&s.score===0&&s.left>=55){const c=el("button","btn g-calm",g.blCalm);c.type="button";c.onclick=()=>{clearInterval(gTimer);gTimer=0;blStart(true)};card.appendChild(c)}
+ else if(s.calm)card.appendChild(el("p","g-hint",g.blCalmOn));
+ const w=el("h2","g-word",shown(s.cur));tgt(w);card.appendChild(w);const cur=s.cur;
+ const opts=el("div","opts");shuffle([right,...wrong]).forEach(t=>{const b=el("button","opt",t);b.type="button";b.onclick=()=>{if(s.end||s.cur!==cur)return;
+  if(t===right){s.score++;if(s.calm)s.todo--;blNext();return}
+  b.classList.add("incorrect");b.disabled=true;if(!s.bad.has(cur.id)){s.bad.add(cur.id);logMistake(shown(cur),right,{id:cur.id,src:"blitz",chosen:t})}
+  if(s.calm){s.todo--;s.cur=null;opts.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add("correct")});setTimeout(()=>{if(gState===s&&!s.end)blNext()},1400)}
+  else s.left=Math.max(0,s.left-2)};opts.appendChild(b)});card.appendChild(opts);
 }
 function blEnd(){
  const s=gState,g=gU();s.end=true;clearInterval(gTimer);gTimer=0;
  const rec=gSetRecord("bl",s.score);const xp=s.score*2;
  const card=gHead(g.bl,g.time);gBar(1);
  card.append(el("p","g-big","⭐ "+s.score),el("p","g-done",(rec?"🏅 "+g.best+"! ":"")+g.pts(xp)));
- const row=el("div","row");const nx=el("button","btn primary",g.again);nx.type="button";nx.id="nx";nx.onclick=blStart;row.appendChild(nx);card.appendChild(row);
+ const row=el("div","row");const nx=el("button","btn primary",g.again);nx.type="button";nx.id="nx";nx.onclick=()=>blStart(s.calm);row.appendChild(nx);card.appendChild(row);
  gameDone("bl",xp);
 }
 
@@ -5627,7 +5645,13 @@ const ST_UI={uk:{hello:"Привіт! Я {Nu} 🇧🇪 — проведу теб
  en:{hello:"Hi! I’m {N} 🇧🇪 — let’s spend a normal day in Belgium. Pick a place and let’s speak Dutch!",locked:"Finish the previous place first",own:"Or say / type it in your own words",understood:"Got it! 👍 Another natural way:",hint:"Hint:",great:"Great job!",map:"Back to the map",free:"💬 Free chat with {N} here",mistakes:"Worth reviewing",mistakesNone:"No mistakes yet — keep going!"}};
 const stU=()=>cxDeep(ST_UI[uiLang]||ST_UI.en);
 function storyState(){return lsGet("leren_story",{done:[],best:{}})}
-function logMistake(nl,why){const m=lsGet("leren_mistakes",[]).filter(x=>x.nl!==nl);m.unshift({nl,why,d:dayStr()});lsSet("leren_mistakes",m.slice(0,30))}
+// TEST-057A: one notebook for every mode. Same key and entry shape as before ({nl,why,d}); the engine adds how often (n),
+// the card id, the mode, an example. The learner's own wrong answer is kept only on this device and only when the learner
+// switched it on in the notebook (leren_mistake_answers_on): leren_mistake_answers is never synced, backed up or sent to AI.
+function logMistake(nl,why,o){const S=globalThis.LerenSmart,x=o||{};
+ if(!S){const m=lsGet("leren_mistakes",[]).filter(y=>y.nl!==nl);m.unshift({nl,why,d:dayStr()});lsSet("leren_mistakes",m.slice(0,30));return}
+ lsSet("leren_mistakes",S.mistakeAdd(lsGet("leren_mistakes",[]),{nl,why,id:x.id,src:x.src||(typeof why==="string"&&/^[a-z0-9]{2,12}$/.test(why)?why:""),tag:x.tag,ok:x.ok,ex:x.ex},dayStr()));
+ if(x.chosen&&lsGet("leren_mistake_answers_on",false)===true){const a=lsGet("leren_mistake_answers",{}),k=String(nl).slice(0,160),v=String(x.chosen).slice(0,160);if(a&&typeof a==="object"&&!Array.isArray(a)){a[k]=v;const ks=Object.keys(a);if(ks.length>S.MAX_MISTAKES)delete a[ks[0]];lsSet("leren_mistake_answers",a)}}}
 function storyMap(){
  const st=storyState(),card=gHead("Een dag in België","");
  const head=el("div","st-head");const av=el("div","st-av");av.setAttribute("aria-hidden","true");av.innerHTML=charSvg("happy");head.append(av,el("div","st-say",stU().hello));card.appendChild(head);
@@ -6049,10 +6073,20 @@ async function askSend(text,alts){
  }catch(e){if(gState!==s)return;const lost=s.msgs.pop();s.busy=false;s.askDraft=lost&&lost.role==="user"?lost.content:"";s.err=e.code==="limit"||e.code==="slow"?aiLimitText(e):lexi().message(e.code,uiLang);askRender()}
 }
 function renderMistakes(box){
+ if(window.LerenSmartUI&&window.LerenSmart){try{LerenSmartUI.notebook(box,smartApi());return}catch(e){}}
  const m=lsGet("leren_mistakes",[]);box.replaceChildren(el("h3","",stU().mistakes));
  if(!m.length){box.appendChild(el("p","st-own",stU().mistakesNone));return}
  const list=el("div","pv-list");m.slice(0,6).forEach(x=>{const r=el("button","pv-row mk");r.type="button";const n=tgt(el("strong","","🔊 "+x.nl));r.append(n,el("span","",x.why||""));r.onclick=()=>say(x.nl);list.appendChild(r)});box.appendChild(list);
 }
+// TEST-057A: what the smart UI may use. Answers go through the same path as a lesson (XP, schedule, skills): no second
+// XP or progress system. Grammar topics come from the existing slips; mini-lesson results are logged as slips too.
+const SMART_SLIP={hebzijn:"perfectum",perfectum:"perfectum",omdat:"omdat",want:"omdat",inversie:"grammatica",modaal:"werkwoorden",scheidbaar:"scheidbaar",meervoud:"meervoud",klinkers:"klinkers",adjectief:"grammatica",dehet:"grammatica"};
+function smartApi(){return {lang:uiLang,level:curLevel,get:lsGet,set:lsSet,say:t=>say(t),day:dayStr,
+ items:()=>levelItems(curLevel).filter(x=>x&&x.id&&x.nl&&!x.gap).map(x=>({id:x.id,nl:shown(x),tr:meaningFor(x),level:curLevel})),
+ state:id=>store[id]||{},
+ answer:(id,ok)=>{if(!store[id]&&!levelItems(curLevel).some(x=>x.id===id))return;const s=stateFor(id);s.seen++;skillLog("lezen",ok);if(ok)addXP(xpForCorrect(s));srsUpdate(s,ok,id);saveStore();updateStats()},
+ topics:()=>{try{return LerenSmart.weakTopics(LerenMerge.slipsView(slipsStore())[curLevel]||{})}catch(e){return []}},
+ slip:(key,r)=>{const tag=SMART_SLIP[key];if(!tag||!r)return;for(let i=0;i<r.total;i++)slipLog(tag,i<r.right)}}}
 
 // ========== ACCOUNT (optional): Google or e-mail sign-in; progress and settings synced to Firestore users/{uid} ==========
 // Without signing in nothing changes. Firebase is loaded only when the user signs in (or signed in before on this device).
@@ -6110,7 +6144,7 @@ function syncLine(){const u=acctU(),st=syncStatus(),at=Number(lsGet("leren_sync_
 // Per-device keys never leave the device. The AI memory stays on this device only (see privacy.html).
 const SYNC_SKIP=new Set(["leren_banner_last","leren_device_id","leren_epoch_v1","leren_sync_uid","leren_backup_at","leren_persist_asked","leren_ai_endpoint","leren_ai_device","leren_push","leren_rate","leren_twa","leren_voice_force_tts","leren_sync_at","leren_acct","leren_acct_email",
  "leren_sync_base","leren_sync_backup","leren_ai_memory","leren_ai_memrev","leren_del_pending","leren_del_after_link","leren_path_talk_v1",
- "leren_learner_name","leren_today_v1"]); // TEST-050: the learner's name stays on this device (not in the account, not in backups)
+ "leren_mistake_answers","leren_mistake_answers_on","leren_learner_name","leren_today_v1"]); // TEST-050: the learner's name stays on this device (not in the account, not in backups)
 const syncable=k=>/^(poly_|leren_)/.test(k)&&!SYNC_SKIP.has(k)&&!k.startsWith("leren_voice_"); // voices and push are per device
 function syncSnapshot(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(syncable(k))o[k]=localStorage.getItem(k)}return o}
 // Three-way merge (base = last agreed copy): an unchanged side takes the other's change; both changed → objects per field,
@@ -6338,7 +6372,9 @@ function initLearningPath(){
    return d&&typeof d==="object"&&d.check&&typeof d.check==="object"?d.check:null}catch(e){return null}},
   stopListening:()=>{if(gRec)gRec.abort()},
   ai:chapter=>{const ids={comm:"buren",people:"buren",nums:"super",travelTime:"station",forms:"gemeente",health:"huisarts",food:"cafe",shopping:"super",travel:"station",service:"super",wonen:"gemeente",contact:"gemeente",zorg:"huisarts",stad:"gemeente",openbaar:"station"};aiStart(SCENES.find(sc=>sc.id===(ids[chapter]||"buren")))},
-  answer:(id,ok,final,listen)=>{skillLog(listen?"luisteren":"lezen",ok);if(!final&&!listen)return;const s=stateFor(id);s.seen++;LerenSRS.update(s,ok);saveStore();updateStats()},
+  answer:(id,ok,final,listen)=>{skillLog(listen?"luisteren":"lezen",ok);if(!final&&!listen){globalThis.LerenSmart?.elapsed(id);return}const s=stateFor(id);s.seen++;srsUpdate(s,ok,id);saveStore();updateStats()},
+  smartPlan:(root,o)=>{if(window.LerenSmartUI&&window.LerenSmart&&targetLang==="nl")LerenSmartUI.plan(root,smartApi(),o||{})},
+  mistake:(w,chosen,listen)=>{if(!w||!w.nl)return;logMistake(w.nl,w[uiLang]||w.uk||"",{id:w.id,src:listen?"listen":"path",ex:w.ex_nl,chosen})},
   due:()=>dueItems(curLevel).map(x=>x.id),
   stats:()=>({streak:streakState().n,min:minutesToday(),goal:goalMin(),points:score}),
   goal:()=>{actStep();return {min:minutesToday(),goal:goalMin()}},goalText:g=>{const iu=LerenInsights.ui(uiLang);return {done:iu.lessonDone,goal:g.min>=g.goal?iu.goalMet:iu.goalLeft(g.min,g.goal)}},

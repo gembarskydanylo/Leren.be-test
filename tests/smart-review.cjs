@@ -22,7 +22,11 @@ const card=()=>({seen:1,correct:0,wrong:0,streak:0,due:0,known:false});
 
 // 5. The app uses the same rules everywhere (lessons, games and the guided route) and no old fixed interval is left.
 {const html=require(__dirname+'/lib/app-source.cjs')();assert(!/\(s\.streak>=3\?3:1\)\*864e5/.test(html),'old fixed interval removed');
- assert.equal((html.match(/LerenSRS\.update\(s,/g)||[]).length,9,'4 lesson/game modes × right and wrong + the guided route');
+ // TEST-057A: every mode goes through one wrapper, srsUpdate(), which calls LerenSRS.update once and then lets the smart
+ // engine only bring the date closer. Same 9 sites as before + the practice of the personal plan / mistakes lesson.
+ assert.equal((html.match(/LerenSRS\.update\(/g)||[]).length,1,'one call, inside srsUpdate');
+ assert(/function srsUpdate\(s,ok,id\)\{[^}]*LerenSRS\.update\(s,ok\)/.test(html),'srsUpdate uses the shared intervals');
+ assert.equal((html.match(/(?<!function )srsUpdate\(s,/g)||[]).length,10,'4 lesson/game modes × right and wrong + the guided route + the smart practice');
  assert(html.includes('<script src="./modules/review/srs.js?v=175"></script>'));assert(read('sw.js').includes('"./modules/review/srs.js?v=175"'));}
 
 // 6. Guided route: warm-up of up to 5 words of the current course, route mistakes first, once a day, from 3 words.

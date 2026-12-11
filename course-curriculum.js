@@ -474,6 +474,7 @@ Ik heb een ziektebriefje nodig voor mijn werk.|Мені потрібна лік�
 Bel 112 bij een ongeval of brand.|Телефонуй 112 у разі нещасного випадку чи пожежі.|Call 112 in case of an accident or fire.|Appelle le 112 en cas d’accident ou d’incendie.|اتصل بالرقم 112 عند وقوع حادث أو حريق.|📞
 De dokter heeft mij een voorschrift gegeven.|Лікар дав мені рецепт.|The doctor gave me a prescription.|Le médecin m’a donné une ordonnance.|أعطاني الطبيب وصفة طبية.|🩺
 Wanneer heeft de dokter raadpleging?|Коли в лікаря прийом?|When does the doctor see patients?|Quand le médecin a-t-il ses consultations ?|متى يستقبل الطبيب المرضى؟|🕘
+de huisarts|сімейний лікар|GP, family doctor|le médecin généraliste|طبيب العائلة|🩺|Ik maak een afspraak bij de huisarts.|Я записуюся до сімейного лікаря.
 `],
    orientatie: ['Дорога й напрямки','Directions','Les directions','الاتجاهات', `
 de verkeerslichten|світлофор|traffic lights|les feux|إشارات المرور|🚦|Aan de verkeerslichten ga je rechtdoor.|Біля світлофора йдеш прямо.
@@ -494,6 +495,7 @@ Het containerpark is op zondag gesloten.|Контейнерний парк у н
 In de bibliotheek kun je boeken lenen.|У бібліотеці можна позичати книжки.|At the library you can borrow books.|À la bibliothèque, on peut emprunter des livres.|في المكتبة يمكنك استعارة الكتب.|📚
 Neem een nummertje en wacht even.|Візьміть номерок і трохи зачекайте.|Take a number and wait a moment.|Prenez un ticket et attendez un peu.|خذ رقماً وانتظر قليلاً.|🎫
 Ik ben verkeerd gelopen. Kunt u mij helpen?|Я заблукав. Можете мені допомогти?|I’ve gone the wrong way. Can you help me?|Je me suis trompé de chemin. Pouvez-vous m’aider ?|أخطأت الطريق. هل يمكنك مساعدتي؟|🗺️
+de gemeente|громада (міська адміністрація)|municipality, town hall|la commune|البلدية|🏛️|Voor mijn identiteitskaart ga ik naar de gemeente.|По посвідчення особи я йду в громаду.
 `],
    schoolwoorden: ['Школа дітей','Children’s school','L’école des enfants','مدرسة الأطفال', `
 de juf|учителька (у початковій школі)|teacher (woman, primary school)|la maîtresse|المعلّمة|👩|De juf van mijn dochter heet Els.|Учительку моєї доньки звати Елс.
@@ -554,6 +556,9 @@ Sorry voor het lawaai gisteren.|Вибачте за шум учора.|Sorry abo
 Hoe gaat het met je moeder?|Як справи у твоєї мами?|How is your mother?|Comment va ta mère ?|كيف حال والدتك؟|👵
 Proficiat met je diploma!|Вітаю з дипломом!|Congratulations on your diploma!|Félicitations pour ton diplôme !|مبروك على شهادتك!|🎉
 Kom je eens een koffie drinken?|Зайдеш якось на каву?|Will you come round for a coffee sometime?|Tu viens prendre un café un de ces jours ?|هل تأتي لشرب القهوة يوماً ما؟|☕
+Goeiendag|Добрий день (у Бельгії)|Good day (Belgian)|Bonjour (en Belgique)|نهارك سعيد (في بلجيكا)|👋|Goeiendag, mevrouw! Hoe gaat het?|Добрий день, пані! Як справи?
+Amai!|Ого! / Ой! (розмовне)|Wow! / Oh dear! (informal)|Waouh ! / Oh là là ! (familier)|يا للعجب! (عامية)|😮|Amai, wat een mooi huis!|Ого, який гарний будинок!
+plezant|приємний, веселий (у Бельгії)|pleasant, fun (Belgian)|agréable, sympa (en Belgique)|ممتع (في بلجيكا)|😊|Het feest was heel plezant.|Свято було дуже приємне.
 `],
    tijdwoorden: ['Коли? Слова про майбутнє','When? Future time words','Quand ? Les mots du futur','متى؟ كلمات المستقبل', `
 volgend jaar|наступного року|next year|l’année prochaine|السنة القادمة|📅|Volgend jaar wil ik een opleiding volgen.|Наступного року я хочу піти на навчання.
@@ -604,6 +609,7 @@ Door werken is er een omleiding.|Через ремонтні роботи є о�
 Hoeveel haltes is het nog?|Скільки ще зупинок?|How many more stops is it?|C’est encore combien d’arrêts ?|كم محطة باقية؟|🚏
 Ik zet mijn fiets in de fietsenstalling aan het station.|Я ставлю велосипед на велопарковці біля вокзалу.|I put my bike in the bike park at the station.|Je mets mon vélo au parking vélos de la gare.|أضع دراجتي في موقف الدراجات عند المحطة.|🚲
 Met de tram ben ik er in tien minuten.|Трамваєм я буду там за десять хвилин.|By tram I’ll be there in ten minutes.|En tram, j’y suis en dix minutes.|بالترام أصل في عشر دقائق.|🚋
+de NMBS|NMBS — бельгійська залізниця|NMBS, the Belgian railways|la SNCB|السكك الحديدية البلجيكية|🚆|Ik koop een treinticket bij de NMBS.|Я купую квиток на потяг у NMBS.
 `],
    omdat: ['Причина: want і omdat','Reasons: want and omdat','La cause : want et omdat','السبب: want و omdat', `
 Ik blijf thuis, want ik ben ziek.|Я залишаюся вдома, бо я хворий.|I’m staying at home because I’m ill.|Je reste à la maison, car je suis malade.|أبقى في البيت لأنني مريض.|🏠
@@ -1226,6 +1232,7 @@ het saldo|залишок на рахунку|balance|le solde|الرصيد|💰|
 geld afhalen|зняти готівку|to withdraw cash|retirer de l’argent|يسحب نقداً|🏧|Ik haal geld af bij de bankautomaat.|Я знімаю гроші в банкоматі.
 de domiciliëring|автоматичне списання (домісиліювання)|direct debit|la domiciliation|الخصم المباشر|🔁|De huur betaal ik via domiciliëring.|Оренду я плачу автоматичним списанням.
 sparen|заощаджувати|to save|épargner|يدّخر|💰|Ik spaar elke maand vijftig euro.|Я заощаджую п’ятдесят євро щомісяця.
+Bancontact|Bancontact — бельгійська платіжна картка|Bancontact (Belgian debit card)|Bancontact (carte bancaire belge)|بانكونتاكت (بطاقة دفع بلجيكية)|💳|Kan ik met Bancontact betalen?|Можна заплатити карткою Bancontact?
 `],
    a2rekening: ['Рахунки й платежі','Bills and payments','Factures et paiements','الفواتير والدفعات', `
 de factuur|рахунок-фактура|invoice, bill|la facture|الفاتورة|🧾|Ik moet de factuur voor vrijdag betalen.|Я маю сплатити рахунок до п’ятниці.

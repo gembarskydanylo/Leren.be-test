@@ -126,7 +126,7 @@
  //                    ask  → {kind:'ask', answer, examples:[{lang,text,translation}], answer_type}
  // Structured reply types (LerenBe 3.0 audit): '' = unknown, e.g. an older Worker; the chat then falls back safely.
  const REPLY_TYPES = ['question', 'grammar', 'translation', 'explanation', 'correction', 'conversation'], ANSWER_TYPES = ['grammar', 'translation', 'exercise', 'other'];
- function normalize(mode, d, lastUser) {
+ function normalize(mode, d, lastUser, exam = false) {
   if (!d || typeof d !== 'object') throw fail('format');
   if (mode === 'ask') {
    if (typeof d.answer !== 'string' || !d.answer.trim()) throw fail('format');
@@ -139,7 +139,9 @@
   const c = d.correction, norm = s => String(s || '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const fix = c && typeof c === 'object' && c.has_error === true && typeof c.corrected === 'string' && c.corrected.trim() && (!lastUser || norm(c.corrected) !== norm(lastUser))
    ? {has_error: true, original: String(c.original || lastUser || '').slice(0, 300), corrected: c.corrected.slice(0, 300), explanation: typeof c.explanation === 'string' ? c.explanation.slice(0, 300) : '', severity: c.severity === 'major' ? 'major' : 'minor'} : null;
-  return {kind: 'chat', reply: reply.trim().slice(0, 600), translation: typeof d.translation === 'string' ? d.translation.trim().slice(0, 600) : '', correction: fix, verdict: lastUser ? (fix ? 'incorrect' : 'correct') : null, asks_about_language: d.asks_about_language === true, reply_type: REPLY_TYPES.includes(d.reply_type) ? d.reply_type : '', explain: d.asks_about_language === true && typeof d.explain === 'string' ? d.explain.trim().slice(0, 900) : ''};
+  // TEST-057A: Lexi 2.0 optional fields (modules/lexi/schema.js); absent fields leave the reply exactly as before.
+  const v2 = globalThis.LerenLexiSchema ? globalThis.LerenLexiSchema.extras(d, {lastUser, exam}) : null;
+  return {v2, kind: 'chat', reply: reply.trim().slice(0, 600), translation: typeof d.translation === 'string' ? d.translation.trim().slice(0, 600) : '', correction: fix, verdict: lastUser ? (fix ? 'incorrect' : 'correct') : null, asks_about_language: d.asks_about_language === true, reply_type: REPLY_TYPES.includes(d.reply_type) ? d.reply_type : '', explain: d.asks_about_language === true && typeof d.explain === 'string' ? d.explain.trim().slice(0, 900) : ''};
  }
  const listeners = new Set();
  function on(fn) { listeners.add(fn); return () => listeners.delete(fn) }
@@ -162,7 +164,7 @@
     : said && said !== 'slow' && said !== 'limit' ? said : !cfg.online() ? 'offline' : 'network';
    emit('state', {state: code === 'offline' ? 'offline' : 'error', code, scenario: b.scenario}); throw fail(code, {wait: e.wait || null, data: e.data || null});
   }
-  let out; try { out = normalize(b.mode, data, raw && b.mode === 'chat' ? raw.content : '') } catch (e) { emit('state', {state: 'error', code: 'format', scenario: b.scenario}); throw e }
+  let out; try { out = normalize(b.mode, data, raw && b.mode === 'chat' ? raw.content : '', b.style === 'exam' || b.scene === 'exam11' || b.focus === 'exam11' || b.focus === 'exam12') } catch (e) { emit('state', {state: 'error', code: 'format', scenario: b.scenario}); throw e }
   emit('state', {state: out.verdict || (out.kind === 'ask' ? 'idle' : 'idle'), scenario: b.scenario});
   return out;
  }

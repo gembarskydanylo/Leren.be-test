@@ -121,6 +121,8 @@
     lexi:{available:bridge.lexiAvailable?.()!==false,onOpen:()=>bridge.chat?.()},
     ask:G.askName(store,bridge.existing?.())?{onSave:(n,ai)=>{G.setName(store,n,ai);G.saveProfile(store,{namePrompt:'done'});render()},onLater:()=>{G.saveProfile(store,{namePrompt:'later'});render()}}:null,
     onStart:()=>{if(placing){go('placement');return}guidedStart()},onLearn:()=>bridge.learn?bridge.learn():openMap()});
+   // TEST-057A: the personal plan (forgotten words, frequent mistakes, weak grammar, new words) under the session card.
+   if(!placing)try{bridge.smartPlan?.(root,{unfinished:mode==='resume'||mode==='start'&&pausedLesson()?{label:next?lessonTitle(next):''}:null})}catch(e){}
   }
   // «Start learning»: resume today's unfinished session, or plan a new one (a finished one is extended the same day).
   function guidedStart(){
@@ -348,8 +350,12 @@
    }
    return figure;
   }
+  const mix=a=>globalThis.LerenSmart?LerenSmart.shuffle(a):(b=>{for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b})([...a]);
+  let optMemo={key:'',ids:null};
   function options(w,listen){
-   const key=listen?lang:'nl',value=w[key]||w.uk,session=screen==='placement'?null:model.state.session,lesson=session?.lesson&&model.lesson(session.lesson),chapterWords=lesson?chapter(lesson).lessons.flatMap(l=>l.ids):[],nearby=[...new Set([...(session?.ids||[]),...chapterWords])].map(word),pool=[...nearby.sort(()=>Math.random()-.5),...[...course.cards.values()].sort(()=>Math.random()-.5)],seen=new Set([value]),opts=[{text:value,ok:true}];
+   const key=listen?lang:'nl',value=w[key]||w.uk,session=screen==='placement'?null:model.state.session,lesson=session?.lesson&&model.lesson(session.lesson),chapterWords=lesson?chapter(lesson).lessons.flatMap(l=>l.ids):[],nearby=[...new Set([...(session?.ids||[]),...chapterWords])].map(word),pool=[...mix(nearby),...mix([...course.cards.values()])],seen=new Set([value]),opts=[{text:value,ok:true,id:w.id}];
+   // TEST-057A: the same exercise keeps its order when the screen is drawn again (language change, focus, resize).
+   const optKey=w.id+'|'+(listen?1:0)+'|'+screen;if(optKey===optMemo.key&&optMemo.ids){const ids=optMemo.ids;return ids.map(id=>{const x=id===w.id?w:word(id);return {text:(x&&(x[key]||x.uk))||'',ok:id===w.id}}).filter(o=>o.text)}
    // Distinct text prevents two visually identical valid answers.
    // 285: distractors of the same kind, lesson words first, no near-synonyms
    const shape=v=>{const x=String(v).trim(),n=x.split(/\s+/).length;return /[.?!]$/.test(x)||n>3?'s':n>1?'p':'w'},want=shape(value);
@@ -359,9 +365,10 @@
    // TEST-052: a synonym or Belgian/Netherlands variant (de vestiaire = de garderobe) is a correct answer too: never a distractor.
    const bare=v=>String(v||'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim(),same=x=>x.pair===w.id||w.pair===x.id||(w.pair&&x.pair===w.pair)||bare(x.uk)===bare(w.uk)||bare(x[lang])===bare(w[lang])&&!!bare(w[lang])||bare(x.nl)===bare(w.nl);
    const tiers=[x=>learned.has(x.id)&&shape(x[key]||x.uk)===want,x=>shape(x[key]||x.uk)===want,x=>shape(x[key]||x.uk)!=='s'||want==='s',()=>true];
-   for(const fit of tiers){for(const x of pool){if(opts.length===4)break;const text=x[key]||x.uk;if(!seen.has(text)&&x.id!==w.id&&!same(x)&&!close(x)&&fit(x)){seen.add(text);opts.push({text,ok:false})}}if(opts.length===4)break}
-   for(const x of pool){if(opts.length===4)break;const text=x[key]||x.uk;if(!seen.has(text)&&x.id!==w.id&&!same(x)){seen.add(text);opts.push({text,ok:false})}}
-   return opts.sort(()=>Math.random()-.5);
+   for(const fit of tiers){for(const x of pool){if(opts.length===4)break;const text=x[key]||x.uk;if(!seen.has(text)&&x.id!==w.id&&!same(x)&&!close(x)&&fit(x)){seen.add(text);opts.push({text,ok:false,id:x.id})}}if(opts.length===4)break}
+   for(const x of pool){if(opts.length===4)break;const text=x[key]||x.uk;if(!seen.has(text)&&x.id!==w.id&&!same(x)){seen.add(text);opts.push({text,ok:false,id:x.id})}}
+   // TEST-057A: Fisher–Yates; a comparator-random sort put the right answer first or last in 67 % of questions.
+   const out=mix(opts);optMemo={key:optKey,ids:out.map(o=>o.id)};globalThis.LerenSmart?.shown?.(w.id);return out.map(({text,ok})=>({text,ok}));
   }
   function exercises(){
    const s=model.state.session;if(!s){go('home');return}
@@ -380,7 +387,7 @@
      if(!feedback.practice)fb.appendChild(button(LerenCompanion.tr(lang).retry,()=>{feedback.practice=true;render()}));
      else{const practice=node('div','comp-practice');practice.appendChild(node('p','',LerenCompanion.tr(lang).practice));
       if(feedback.practiceDone)practice.append(LerenCompanion.feedback(true,lang),node('strong','',LerenCompanion.tr(lang).retryDone));
-      else{const choices=node('div','lp-options');for(const o of options(w,false)){const choice=button(o.text,()=>{if(o.ok){feedback.practiceDone=true;render()}else{choice.disabled=true;choice.classList.add('lp-wrong')}});choice.lang='nl';choice.dir='ltr';choices.appendChild(choice)}practice.appendChild(choices)}fb.appendChild(practice);
+      else{const choices=node('div','lp-options');for(const o of options(w,false)){const choice=button(o.text,()=>{if(o.ok){optMemo.key='';feedback.practiceDone=true;render()}else{choice.disabled=true;choice.classList.add('lp-wrong')}});choice.lang='nl';choice.dir='ltr';choices.appendChild(choice)}practice.appendChild(choices)}fb.appendChild(practice);
      }
     }
     // TEST-051: a short right / wrong tone once; the right answer is said aloud by itself (TEST-053: after a right answer too,
@@ -461,7 +468,7 @@
     const actions=node('div','fh-study-actions');actions.append(button(t('remember'),()=>{model.advance(w.id,true);render()},true));
     if(F){root.append(box,FL.actions(actions));FL.toTask();return}box.appendChild(actions);
    }else{
-    const choices=node('div','lp-options');for(const o of options(w,listen)){const b=button(o.text,()=>{if(model.advance(w.id,o.ok)){feedback={id:w.id,ok:o.ok};bridge.answer(w.id,o.ok,s.phase===2,listen);render()}});if(!listen){b.lang='nl';b.dir='ltr'}choices.appendChild(b)}box.appendChild(choices);
+    const choices=node('div','lp-options');for(const o of options(w,listen)){const b=button(o.text,()=>{if(model.advance(w.id,o.ok)){feedback={id:w.id,ok:o.ok};optMemo.key='';bridge.answer(w.id,o.ok,s.phase===2,listen);if(!o.ok)bridge.mistake?.(w,o.text,listen);render()}});if(!listen){b.lang='nl';b.dir='ltr'}choices.appendChild(b)}box.appendChild(choices);
    }
    root.appendChild(box);if(F){FL.toTask();return}note();
   }
@@ -472,7 +479,7 @@
    if(p.answers.length===12){const first=p.answers.indexOf(false),ch=course.chapters[first<0?12:first];box.append(node('h3','',t('placeDone')),node('p','lp-meaning',ch.level+' · '+title(ch)),node('p','',t('placeNote')),button(t('accept'),()=>{model.acceptPlacement();bridge.setLevel?.(model.course);mapLevel=model.course;begin(model.recommended())},true));}
    else{
     const w=model.placementCard(),progress=node('div','lp-placement-progress'),meter=node('progress');meter.max=12;meter.value=p.answers.length;meter.setAttribute('aria-label',t('place'));progress.append(node('span','lp-caption',(p.answers.length+1)+' / 12'),meter);const prompt=node('p','lp-word',w.nl);prompt.lang='nl';prompt.dir='ltr';box.append(progress,prompt);
-    const opts=node('div','lp-options');options(w,true).forEach(o=>opts.appendChild(button(o.text,()=>{if(model.placementAnswer(w.id,o.ok))render()})));box.appendChild(opts);
+    const opts=node('div','lp-options');options(w,true).forEach(o=>opts.appendChild(button(o.text,()=>{if(model.placementAnswer(w.id,o.ok)){optMemo.key='';render()}})));box.appendChild(opts);
    }
    const skip=button(t('skip'),()=>{model.start();begin(course.lessons[0])});skip.classList.add('lp-skip');box.appendChild(skip);root.appendChild(box);
   }
